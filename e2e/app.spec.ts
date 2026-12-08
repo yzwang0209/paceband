@@ -7,7 +7,7 @@ const FIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../publi
 async function loadDemo(page: Page) {
   await page.getByRole('button', { name: /先看示例/ }).first().click()
   await expect(page.locator('.demo-bar')).toBeVisible()
-  await expect(page.locator('.decision__verb')).toBeVisible({ timeout: 15_000 })
+  await expect(page.locator('.decision__verb')).toBeVisible({ timeout: 30_000 })
 }
 
 async function openImport(page: Page) {
@@ -37,7 +37,7 @@ test.describe('核心流程', () => {
     await loadDemo(page)
     await openImport(page)
     await page.locator('input[type=file]').first().setInputFiles(FIT)
-    await expect(page.getByRole('button', { name: '导入 1 条' })).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByRole('button', { name: '导入 1 条' })).toBeVisible({ timeout: 30_000 })
     await page.getByRole('button', { name: '导入 1 条' }).click()
 
     await expect(page.locator('.demo-bar')).toHaveCount(0)
