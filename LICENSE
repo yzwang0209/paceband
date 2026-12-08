@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-示例数据声明
-
-public/samples/ 下的 FIT / GPX / CSV 文件与「载入示例数据」生成的记录，
-均为按真实记录结构合成的演示数据，不是作者自采数据，也不代表任何真实跑者。
-这些数据仅用于演示解析流程与界面，不得被表述为真实训练记录。
-
-本软件用于训练负荷参考，不构成医疗建议，也不能替代教练。
