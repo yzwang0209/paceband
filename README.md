@@ -57,7 +57,7 @@
 
 ```bash
 # 1. 克隆仓库（在 GitHub 仓库页点 Code → HTTPS 复制地址）
-git clone <仓库地址>
+git clone https://github.com/yzwang0209/paceband.git
 cd paceband
 
 # 2. 安装依赖，首次约 1 分钟
