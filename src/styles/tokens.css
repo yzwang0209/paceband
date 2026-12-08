@@ -1,0 +1,118 @@
+/* ============================================================
+   配速带 PaceBand · 设计令牌
+   视觉方向：夜间跑道 × 示波器。深海军蓝底、细网格、荧光青、跑鞋橙。
+   数字等宽，线条极细，色彩只承担语义，不做装饰。
+   ============================================================ */
+
+:root {
+  /* 底色层次 */
+  --bg: #0f1620;
+  --bg-deep: #0b1119;
+  /* 面层与页面底 1.19:1：卡片边界可见，但仍保留夜间跑道的暗度 */
+  --surface: #1a2634;
+  --surface-2: #22303f;
+  --surface-3: #2b3d51;
+
+  /* 文字（全部按 surface #1a2634 实测 ≥6:1） */
+  --ink: #e8eef4;
+  --ink-soft: #c6d2de;
+  --muted: #9fb1c1;
+  --muted-2: #a2b4c4;
+
+  /* 线与描边 */
+  --line: rgba(232, 238, 244, 0.16);
+  --line-soft: rgba(232, 238, 244, 0.09);
+  --line-strong: rgba(232, 238, 244, 0.28);
+
+  /* 主色与语义色 */
+  --cyan: #58c7e0;
+  --cyan-soft: #8fdcec;
+  --cyan-dim: rgba(88, 199, 224, 0.12);
+  --cyan-mid: rgba(88, 199, 224, 0.32);
+
+  --orange: #f26b3a;
+  --orange-soft: #ff9469;
+  --orange-dim: rgba(242, 107, 58, 0.14);
+  /* 规则：图形用饱和色，文字用提亮色（否则小字在卡片上只有 5:1） */
+  --orange-text: #ff9469;
+
+  --green: #6fcf97;
+  --green-dim: rgba(111, 207, 151, 0.13);
+  --amber: #e0a94a;
+  --amber-dim: rgba(224, 169, 74, 0.15);
+  --red: #ef5b5b;
+  --red-dim: rgba(239, 91, 91, 0.15);
+  --red-text: #ff9292;
+
+  /* 强度三分区（绿只用于「合理」，所以低强度用钢蓝） */
+  --zone-low: #4e7fa6;
+  --zone-mid: #58c7e0;
+  --zone-high: #f26b3a;
+
+  /* 五区色阶：钢蓝 → 青 → 橙，强度越高越暖 */
+  --zone-1: #3e6785;
+  --zone-2: #4e7fa6;
+  --zone-3: #58c7e0;
+  --zone-4: #d97742;
+  --zone-5: #f26b3a;
+
+  /* 字体 */
+  --font-display: 'Archivo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-body: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+
+  /* 字号 */
+  --fs-hero: 56px;
+  --fs-h1: 28px;
+  --fs-h2: 16.5px;
+  --fs-body: 16px;
+  --fs-small: 13.5px;
+  --fs-label: 11.5px;
+
+  /* 形状 */
+  --r-sm: 2px;
+  --r: 4px;
+  --r-lg: 6px;
+
+  /* 间距（4 的倍数） */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+
+  /* 布局 */
+  --page-max: 1440px;
+  --gutter: 32px;
+  --topbar-h: 64px;
+
+  /* 动效 */
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --fs-hero: 44px;
+    --fs-h1: 24px;
+    --gutter: 20px;
+    --topbar-h: 56px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --fs-hero: 40px;
+    --gutter: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+  }
+}
