@@ -18,9 +18,16 @@ import { tripleTotal } from './zones'
 
 export interface DecisionInput {
   acwr: number | null
+  /** 从第一条记录到今天的日历跨度 */
   historyDays: number
+  /** 真正有训练记录的天数 */
+  observedDays: number
+  /** 近 7 天实际负荷；0 表示没有近期训练 */
+  recent7Load: number
   monotony: number | null
   decouplingPct: number | null
+  /** decouplingPct 是否来自长距离；false 时不能用「长距离」文案 */
+  decouplingIsLong: boolean
   triple: ZoneTriple | null
   qualityCount: number
   estimatedShare: number
@@ -34,9 +41,11 @@ const pct = (v: number): string => `${v.toFixed(1)}%`
 
 /** 估算负荷占比超过这个阈值时，不再给加量/减量结论 */
 export const MAX_ESTIMATED_SHARE = 0.5
+/** 日历跨度够了还不够，至少要有这么多天真的练过 */
+export const MIN_OBSERVED_DAYS = 8
 
 export function decide(input: DecisionInput): Decision {
-  const { acwr, historyDays, monotony, decouplingPct, triple, qualityCount, estimatedShare } = input
+  const { acwr, historyDays, observedDays, recent7Load, monotony, decouplingPct, triple, qualityCount, estimatedShare } = input
   const level = acwrLevel(acwr)
 
   if (!input.hasData) {
@@ -49,6 +58,39 @@ export function decide(input: DecisionInput): Decision {
         { icon: 'shield', text: '不上传、不注册，数据存在这台设备上', tone: 'neutral' },
       ],
       action: '先导入最近 4 周的训练；只想看看效果，可以载入示例数据。',
+      level: 'unknown',
+      acwr: null,
+      caveat: null,
+    }
+  }
+
+
+  if (recent7Load <= 0.01) {
+    return {
+      verdict: 'insufficient',
+      verb: '本周无训练',
+      reason: '近 7 天没有训练记录，无法判断是计划休息、缺记录还是伤病；先确认原因，再谈加量。',
+      evidence: [
+        { icon: 'calendar', text: `日历跨度 ${historyDays} 天，其中 ${observedDays} 天有记录`, tone: 'warn' },
+        { icon: 'activity', text: '没有近期负荷，任何 ACWR 都会趋近 0；这不是“可以加量”的证据', tone: 'warn' },
+      ],
+      action: '如果是计划休息，保持；如果只是缺记录，先补最近 7 天的训练，再让工具判断。',
+      level: 'unknown',
+      acwr: null,
+      caveat: null,
+    }
+  }
+
+  if (observedDays < MIN_OBSERVED_DAYS) {
+    return {
+      verdict: 'insufficient',
+      verb: '记录天数不足',
+      reason: `日历跨度 ${historyDays} 天，但只有 ${observedDays} 天有训练记录；至少需要 ${MIN_OBSERVED_DAYS} 天有记录，才能建立可靠的慢性负荷基线。`,
+      evidence: [
+        { icon: 'calendar', text: `有记录 ${observedDays} 天；建议每周 2–3 次，连续 4 周`, tone: 'warn' },
+        { icon: 'activity', text: '只有日历跨度、没有足够训练日，无法区分“休息”与“缺数据”', tone: 'neutral' },
+      ],
+      action: '继续记录，或导入更早的历史；不需要为了凑天数补假数据。',
       level: 'unknown',
       acwr: null,
       caveat: null,
@@ -147,7 +189,7 @@ export function decide(input: DecisionInput): Decision {
   if (decouplingPct !== null) {
     evidence.push({
       icon: 'activity',
-      text: `最近一次长距离有氧解耦 ${pct(decouplingPct)}${decouplingPct > 5 ? '，后半程效率下降明显' : '，前后半程稳定'}`,
+      text: `${input.decouplingIsLong ? '最近一次长距离' : '最近一次有氧解耦（非长距离）'} ${pct(decouplingPct)}${decouplingPct > 5 ? '，后半程效率下降明显' : '，前后半程稳定'}`,
       tone: decouplingPct > 5 ? 'warn' : 'good',
     })
   } else if (midShare !== null && highShare !== null && lowShare !== null) {
@@ -160,7 +202,9 @@ export function decide(input: DecisionInput): Decision {
 
   const extras: string[] = []
   if (monotony !== null && monotony > 2) extras.push('本周插入 1 天完全休息')
-  if (decouplingPct !== null && decouplingPct > 5) extras.push('长距离配速下调 5–10 秒/公里')
+  if (decouplingPct !== null && decouplingPct > 5) {
+    extras.push(input.decouplingIsLong ? '长距离配速下调 5–10 秒/公里' : '后半程掉速明显，下一次长距离先控制前段配速')
+  }
   if (midShare !== null && midShare > 85 && qualityCount === 0) {
     extras.push('加入一次 20 分钟节奏跑（不加总量）')
   }
@@ -191,10 +235,11 @@ export function decide(input: DecisionInput): Decision {
     reason = `负荷总量合理（${acwr.toFixed(2)}），但中等强度占 ${midShare.toFixed(0)}%，容易卡在「灰色地带」。`
     action = '总量不变：把一次中等强度跑改成轻松跑，另一次加入 20 分钟节奏跑，拉开强弱。'
   } else if (qualityCount === 0) {
-    verdict = 'increase'
-    verb = '小幅加量'
-    reason = `负荷比 ${acwr.toFixed(2)} 在合理区间，且近 7 天没有质量课，刺激偏单一。`
-    action = '总量 +5%，只加 Z2 时长；下周安排 1 次节奏跑或短间歇。'
+    // 合理区间内缺质量课，优先调结构而不是加总量；与 docs/metrics.md §7 保持一致
+    verdict = 'hold'
+    verb = '结构调整'
+    reason = `负荷比 ${acwr.toFixed(2)} 在合理区间，但近 7 天没有质量课，刺激偏单一。`
+    action = '总量不变：把一次轻松跑换成 20 分钟节奏跑，或加 6×1 分钟短间歇；其他照旧。'
   } else {
     verdict = 'hold'
     verb = '维持'

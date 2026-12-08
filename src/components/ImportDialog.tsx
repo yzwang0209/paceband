@@ -8,6 +8,7 @@
  * - 解析失败逐文件列出原因，并给「下一步」，不只说「不支持」
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useFocusTrap } from '../lib/useFocusTrap'
 import {
   Check,
   CheckCircle2,
@@ -71,6 +72,7 @@ export function ImportDialog({
   onClose: () => void
   initialFiles: File[] | null
 }) {
+  const modalRef = useFocusTrap<HTMLDivElement>(open)
   const athlete = useStore((s) => s.athlete)
   const addWorkouts = useStore((s) => s.addWorkouts)
   const loadDemo = useStore((s) => s.loadDemo)
@@ -186,6 +188,7 @@ export function ImportDialog({
     const res = addWorkouts(built)
     const parts = [`已导入 ${res.added} 条`]
     if (res.duplicates > 0) parts.push(`跳过重复 ${res.duplicates} 条`)
+    if (res.replacedDemo > 0) parts.push(`已移除 ${res.replacedDemo} 条示例数据`)
     toast(parts.join('，'), res.added > 0 ? 'success' : 'warn')
     onClose()
   }
@@ -194,6 +197,10 @@ export function ImportDialog({
 
   const loadDemoAndClose = () => {
     const n = loadDemo()
+    if (n === 0) {
+      toast('已有真实记录，示例数据仅用于空数据体验', 'warn')
+      return
+    }
     toast(`已载入示例数据 ${n} 条（合成，仅用于演示）`, 'info')
     onClose()
   }
@@ -201,7 +208,7 @@ export function ImportDialog({
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div className="modal modal--wide" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="import-title">
         <div className="modal__panel">
           <div className="modal__head">
             <div>
@@ -383,7 +390,7 @@ export function ImportDialog({
                   </div>
                 ) : null}
 
-                <div className="table-wrap table-wrap--fade" style={{ maxHeight: '46vh', overflow: 'auto' }}>
+                <div className="table-wrap table-wrap--fade" style={{ maxHeight: '46vh', overflow: 'auto' }} tabIndex={0} role="region" aria-label="待导入记录表">
                   <table className="review-table">
                     <thead>
                       <tr>

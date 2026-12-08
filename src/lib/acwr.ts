@@ -79,8 +79,10 @@ export function acwrSeries(loads: number[], bootstrapIters = BOOTSTRAP_ITERS): A
     sum7 = prefix[i + 1]! - prefix[from7]!
     sum28 = prefix[i + 1]! - prefix[from28]!
     acute[i] = sum7
-    chronic[i] = sum28 / 4
     const days = i + 1
+    // 未满 28 天时按实际窗口天数折算成 7 天等效，否则 21 天会被 28 天分母压低慢性负荷
+    const chronicDenom = Math.max(1, Math.min(days, 28)) / 7
+    chronic[i] = sum28 / chronicDenom
 
     const prev7 = i > 0 ? ewma7[i - 1]! : loads[0]!
     const prev28 = i > 0 ? ewma28[i - 1]! : loads[0]!

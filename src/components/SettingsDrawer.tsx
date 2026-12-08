@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Calculator, HeartPulse, Info, Save, Settings2, X } from 'lucide-react'
 import { useStore } from '../lib/store'
+import { useFocusTrap } from '../lib/useFocusTrap'
 import { useUI } from '../lib/ui'
 import type { Athlete, Sex } from '../lib/types'
 import { validateAthlete, LIMITS } from '../lib/validate'
@@ -10,6 +11,7 @@ import { fmtPaceInput, parsePaceInput } from '../lib/format'
 import { Chip } from './primitives'
 
 export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const drawerRef = useFocusTrap<HTMLElement>(open)
   const athlete = useStore((s) => s.athlete)
   const updateAthlete = useStore((s) => s.updateAthlete)
   const toast = useUI((s) => s.toast)
@@ -49,7 +51,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <aside className="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-labelledby="settings-title">
         <div className="drawer__head">
           <Settings2 width={17} height={17} aria-hidden />
           <div>

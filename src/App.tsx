@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { BarChart3, BookOpen, Command, Gauge, List, Settings2, Sparkles, UploadCloud } from 'lucide-react'
 import { useRoute, ROUTE_PATH, type Route } from './lib/router'
 import { useAnalysis } from './lib/useAnalysis'
-import { useStore } from './lib/store'
+import { useStore, isDemoNote } from './lib/store'
 import { useUI } from './lib/ui'
 import { weekRange, todayKey } from './lib/date'
 import { weekLabel } from './lib/date'
@@ -30,10 +30,13 @@ export function App() {
   const [route, navigate] = useRoute()
   const analysis = useAnalysis()
   const athlete = useStore((s) => s.athlete)
-  const isDemo = useStore((s) => s.isDemo)
+  const workouts = useStore((s) => s.workouts)
   const hasHydrated = useStore((s) => s.hasHydrated)
   const setModel = useStore((s) => s.setModel)
-  const clearAll = useStore((s) => s.clearAll)
+  const removeDemoWorkouts = useStore((s) => s.removeDemoWorkouts)
+  const demoCount = workouts.filter(isDemoNote).length
+  const realCount = workouts.length - demoCount
+  const isDemo = demoCount > 0
 
   const ui = useUI()
   const [pending, setPending] = useState<File[] | null>(null)
@@ -127,7 +130,7 @@ export function App() {
           <div className="topbar__meta">
             <span className="topbar__week">{week}</span>
             <span className="topbar__tag">
-              {analysis.coverage.historyDays > 0 ? `${analysis.coverage.historyDays} 天基线 · 本地存储` : '本地存储 · 无需账号'}
+              {analysis.coverage.observedDays > 0 ? `${analysis.coverage.observedDays} 天有记录 · 本地存储` : '本地存储 · 无需账号'}
             </span>
           </div>
 
@@ -172,7 +175,7 @@ export function App() {
             >
               <Settings2 aria-hidden />
             </button>
-            <button type="button" className="btn" onClick={() => ui.openImport('guide')} aria-label="导入跑步记录">
+            <button type="button" className="btn" onClick={() => ui.openImport('guide')}>
               <UploadCloud aria-hidden />
               <span>导入记录</span>
             </button>
@@ -186,7 +189,10 @@ export function App() {
             <div className="demo-bar">
               <Sparkles aria-hidden />
               <span>
-                <strong>示例数据</strong> · 12 周合成记录，仅用于演示分析流程；不是作者自采数据。真实使用请导入自己的文件。
+                <strong>示例数据</strong>
+                {realCount > 0
+                  ? ` + 你的记录（${realCount} 条） · 示例仅用于演示；清除只删示例，不会动你的记录。`
+                  : ' · 12 周合成记录，仅用于演示分析流程；不是作者自采数据。真实使用请导入自己的文件。'}
               </span>
               <div className="demo-bar__actions">
                 <button type="button" className="btn btn--sm" onClick={() => ui.openImport('guide')}>
@@ -196,11 +202,11 @@ export function App() {
                   type="button"
                   className="btn btn--sm btn--quiet"
                   onClick={() => {
-                    clearAll()
-                    ui.toast('已清除示例数据', 'success')
+                    const n = removeDemoWorkouts()
+                    ui.toast(`已移除 ${n} 条示例数据${realCount > 0 ? '，你的记录已保留' : ''}`, 'success')
                   }}
                 >
-                  清除示例
+                  仅清除示例
                 </button>
               </div>
             </div>

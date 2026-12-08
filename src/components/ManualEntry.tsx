@@ -90,7 +90,10 @@ export function ManualFields({
         e.preventDefault()
         if (!workout) return
         const res = addWorkouts([workout])
-        toast(res.added > 0 ? '已添加 1 条记录' : '这条记录与已有数据重复，已跳过', res.added > 0 ? 'success' : 'warn')
+        const msg = res.added > 0
+          ? `已添加 1 条记录${res.replacedDemo > 0 ? `，并移除 ${res.replacedDemo} 条示例数据` : ''}`
+          : '这条记录与已有数据重复，已跳过'
+        toast(msg, res.added > 0 ? 'success' : 'warn')
         onSaved()
       }}
     >

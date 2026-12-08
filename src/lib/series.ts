@@ -49,7 +49,12 @@ export interface Analysis {
   prediction: Prediction | null
   decision: Decision
   coverage: {
+    /** 从第一条记录到 asOf 的日历跨度 */
     historyDays: number
+    /** 真正有训练记录的天数；日历跨度很大但只有 1 天记录时，不能用它当基线 */
+    observedDays: number
+    /** 近 7 天实际负荷；为 0 时不推断「该加量」 */
+    recent7Load: number
     /** 配速 + RPE 估算负荷占比（展示用） */
     estimatedShare: number
     /** 仅配速估算占比（决策门槛用：这部分最弱） */
@@ -268,13 +273,18 @@ export function buildAnalysis(
   const rpeZoneShare = load7 > 0.01 ? rpe7Load / load7 : 0
 
   const historyDays = dayList.length
+  const observedDays = dayList.filter((d) => d.count > 0).length
+  const recent7Load = last7.reduce((s, d) => s + d.load, 0)
   const currentAcwr = dayList[dayList.length - 1]?.acwrEwma ?? null
 
   const decision = decide({
     acwr: currentAcwr,
     historyDays,
+    observedDays,
+    recent7Load,
     monotony,
     decouplingPct: (latestLong ?? decouplings[0])?.decouplingPct ?? null,
+    decouplingIsLong: latestLong !== null,
     triple: triple7,
     qualityCount,
     estimatedShare,
@@ -343,6 +353,8 @@ export function buildAnalysis(
     decision,
     coverage: {
       historyDays,
+      observedDays,
+      recent7Load,
       estimatedShare,
       paceShare,
       rpeShare,
@@ -397,15 +409,18 @@ function emptyAnalysis(athlete: Athlete, model: LoadModel, asOf: string): Analys
     decision: decide({
       acwr: null,
       historyDays: 0,
+      observedDays: 0,
+      recent7Load: 0,
       monotony: null,
       decouplingPct: null,
+      decouplingIsLong: false,
       triple: null,
       qualityCount: 0,
       estimatedShare: 0,
       hasData: false,
       hasHrData: false,
     }),
-    coverage: { historyDays: 0, estimatedShare: 0, paceShare: 0, rpeShare: 0, zoneHrShare: 0, rpeZoneShare: 0, hrWorkoutShare: 0, loadWorkouts: 0 },
+    coverage: { historyDays: 0, observedDays: 0, recent7Load: 0, estimatedShare: 0, paceShare: 0, rpeShare: 0, zoneHrShare: 0, rpeZoneShare: 0, hrWorkoutShare: 0, loadWorkouts: 0 },
     modelWeeks: { banister: [], edwards: [], lucia: [] },
     totals: { ...EMPTY_TOTALS },
     hasData: false,

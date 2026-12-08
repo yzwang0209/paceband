@@ -39,13 +39,16 @@
   --green: #6fcf97;
   --green-dim: rgba(111, 207, 151, 0.13);
   --amber: #e0a94a;
+  --amber-text: #ecc06a;
   --amber-dim: rgba(224, 169, 74, 0.15);
   --red: #ef5b5b;
   --red-dim: rgba(239, 91, 91, 0.15);
   --red-text: #ff9292;
+  --red-chip-text: #ffa8a8;
 
   /* 强度三分区（绿只用于「合理」，所以低强度用钢蓝） */
   --zone-low: #4e7fa6;
+  --zone-low-text: #8fb8d6;
   --zone-mid: #58c7e0;
   --zone-high: #f26b3a;
 
@@ -67,7 +70,7 @@
   --fs-h2: 16.5px;
   --fs-body: 16px;
   --fs-small: 13.5px;
-  --fs-label: 11.5px;
+  --fs-label: 12px;
 
   /* 形状 */
   --r-sm: 2px;

@@ -58,6 +58,16 @@ describe('buildAnalysis 汇总', () => {
     expect(last.load).toBeCloseTo(108, 0)
   })
 
+  it('只有一条旧记录时不把日历跨度当基线，也不推断加量', () => {
+    const a = buildAnalysis([run('2026-11-12')], ATHLETE, 'banister', '2026-12-08')
+    expect(a.coverage.historyDays).toBe(27)
+    expect(a.coverage.observedDays).toBe(1)
+    expect(a.coverage.recent7Load).toBe(0)
+    expect(a.decision.verdict).toBe('insufficient')
+    expect(a.decision.verb).toBe('本周无训练')
+    expect(a.decision.acwr).toBeNull()
+  })
+
   it('休息日负荷为 0 且计入 7 天窗口', () => {
     const workouts = series(10).filter((w) => w.date !== '2026-09-05')
     const a = buildAnalysis(workouts, ATHLETE, 'banister', '2026-09-10')

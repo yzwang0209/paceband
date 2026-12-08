@@ -49,6 +49,7 @@ export function EmptyState({ compact = false }: { compact?: boolean }) {
             className="btn"
             onClick={() => {
               const n = loadDemo()
+              if (n === 0) return
               toast(`已载入 ${n} 条示例数据（合成，仅用于演示）`, 'info')
               navigate({ name: 'today' })
             }}

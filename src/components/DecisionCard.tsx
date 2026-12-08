@@ -17,12 +17,14 @@ export function DecisionCard({
   model,
   weekLabel,
   historyDays,
+  observedDays,
   isDemo,
 }: {
   decision: Decision
   model: LoadModel
   weekLabel: string
   historyDays: number
+  observedDays: number
   isDemo: boolean
 }) {
   const tone = decision.verdict === 'insufficient' ? 'decision--muted' : (TONE_CLASS[decision.level] ?? 'decision--neutral')
@@ -34,7 +36,9 @@ export function DecisionCard({
         <Chip>{weekLabel}</Chip>
         {isDemo ? <Chip tone="warn">示例</Chip> : null}
         <span className="spacer" />
-        <span className="label">基线 {historyDays} 天</span>
+        <span className="label">
+          {observedDays < historyDays ? `记录 ${observedDays} 天 · 跨度 ${historyDays} 天` : `基线 ${historyDays} 天`}
+        </span>
       </div>
 
       <h1 className="decision__verb" id="decision-verb">

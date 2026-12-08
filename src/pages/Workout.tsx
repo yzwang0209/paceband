@@ -243,7 +243,7 @@ export function WorkoutPage({
               <span className="card__sub">{splits ? `${splits.splits.length} 段` : '无'}</span>
             </div>
             {splits ? (
-              <div className="table-wrap split-table" style={{ maxHeight: 380, overflow: 'auto' }}>
+              <div className="table-wrap split-table" style={{ maxHeight: 380, overflow: 'auto' }} tabIndex={0} role="region" aria-label="每公里分段表">
                 <table className="table">
                   <thead>
                     <tr>

@@ -28,6 +28,12 @@ describe('ACWR rolling', () => {
     expect(s.ewma[39]).toBeNull()
   })
 
+  it('21 天恒定负荷时 rolling 也应为 1（不能按 28 天分母压低 chronic）', () => {
+    const s = acwrSeries(flat(21, 100), 0)
+    expect(s.chronic[20]).toBeCloseTo(700, 6)
+    expect(s.rolling[20]).toBeCloseTo(1, 6)
+  })
+
   it('acute / chronic 的口径是 7 天和 28 天均值', () => {
     const s = acwrSeries(flat(28, 50), 0)
     expect(s.acute[27]).toBe(350)

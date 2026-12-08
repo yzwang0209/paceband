@@ -63,6 +63,7 @@ export function TodayPage({
               model={analysis.model}
               weekLabel={week}
               historyDays={analysis.coverage.historyDays}
+              observedDays={analysis.coverage.observedDays}
               isDemo={isDemo}
             />
           )}

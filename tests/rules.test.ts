@@ -12,8 +12,11 @@ function base(acwr: number | null, patch: Partial<Parameters<typeof decide>[0]> 
   return decide({
     acwr,
     historyDays: 40,
+    observedDays: 40,
+    recent7Load: 100,
     monotony: 1.6,
     decouplingPct: 4.2,
+    decouplingIsLong: true,
     triple: { low: 60, mid: 30, high: 10 },
     qualityCount: 1,
     estimatedShare: 0,
@@ -49,10 +52,11 @@ describe('决策规则表', () => {
     expect(d.reason).toContain('灰色地带')
   })
 
-  it('合理区间且无质量课时小幅加量', () => {
+  it('合理区间且无质量课时只调结构，不加总量', () => {
     const d = base(1.1, { triple: { low: 75, mid: 20, high: 5 }, qualityCount: 0 })
-    expect(d.verdict).toBe('increase')
-    expect(d.verb).toBe('小幅加量')
+    expect(d.verdict).toBe('hold')
+    expect(d.verb).toBe('结构调整')
+    expect(d.action).toContain('总量不变')
   })
 
   it('单调性 > 2 时插入休息日', () => {
@@ -60,9 +64,28 @@ describe('决策规则表', () => {
     expect(d.action).toContain('休息')
   })
 
-  it('解耦 > 5% 时降低长距离配速', () => {
-    const d = base(1.1, { decouplingPct: 7.4 })
+  it('长距离解耦 > 5% 时降低长距离配速', () => {
+    const d = base(1.1, { decouplingPct: 7.4, decouplingIsLong: true })
     expect(d.action).toContain('长距离')
+  })
+
+  it('非长距离解耦不冒充长距离', () => {
+    const d = base(1.1, { decouplingPct: 7.4, decouplingIsLong: false })
+    expect(d.evidence.some((e) => e.text.includes('非长距离'))).toBe(true)
+    expect(d.action).not.toContain('长距离配速')
+  })
+
+  it('近 7 天没有训练时不推断加量', () => {
+    const d = base(0, { historyDays: 27, observedDays: 1, recent7Load: 0 })
+    expect(d.verdict).toBe('insufficient')
+    expect(d.verb).toBe('本周无训练')
+    expect(d.acwr).toBeNull()
+  })
+
+  it('日历跨度够但有记录天数不足时不给结论', () => {
+    const d = base(1, { historyDays: 27, observedDays: 2, recent7Load: 60 })
+    expect(d.verdict).toBe('insufficient')
+    expect(d.verb).toBe('记录天数不足')
   })
 
   it('基线不足不给数值结论', () => {
@@ -103,8 +126,11 @@ describe('决策规则表', () => {
     const d = decide({
       acwr: null,
       historyDays: 0,
+      observedDays: 0,
+      recent7Load: 0,
       monotony: null,
       decouplingPct: null,
+      decouplingIsLong: false,
       triple: null,
       qualityCount: 0,
       estimatedShare: 0,

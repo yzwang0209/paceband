@@ -16,23 +16,37 @@ export function ZoneStrip({ triple, onSelect }: { triple: ZoneTriple; onSelect?:
   if (total <= 0.01) {
     return <div className="chart-empty" style={{ minHeight: 80 }}>本周还没有带心率的训练，无法切分强度。</div>
   }
+  const label = `低强度 ${pct.low.toFixed(0)}%，中等 ${pct.mid.toFixed(0)}%，高强度 ${pct.high.toFixed(0)}%`
+  const segments = (['low', 'mid', 'high'] as const).map((k) => ({
+    key: k,
+    name: k === 'low' ? '低强度' : k === 'mid' ? '中等强度' : '高强度',
+    pct: pct[k],
+    color: COLORS[k],
+  }))
+
   return (
     <>
-      <div className="zonestrip" role="img" aria-label={`低强度 ${pct.low.toFixed(0)}%，中等 ${pct.mid.toFixed(0)}%，高强度 ${pct.high.toFixed(0)}%`}>
-        {(['low', 'mid', 'high'] as const).map((k) => (
-          <button
-            type="button"
-            key={k}
-            className="zonestrip__seg"
-            style={{ width: `${Math.max(pct[k], 0.6)}%`, background: COLORS[k] }}
-            title={`${k === 'low' ? '低强度' : k === 'mid' ? '中等强度' : '高强度'} ${pct[k].toFixed(1)}%${
-              onSelect ? ' · 点击查看该强度的训练' : ''
-            }`}
-            aria-label={`${k === 'low' ? '低强度' : k === 'mid' ? '中等强度' : '高强度'} ${pct[k].toFixed(0)}%`}
-            onClick={() => onSelect?.(k)}
-            disabled={!onSelect}
-          />
-        ))}
+      <div className="zonestrip" role={onSelect ? 'group' : 'img'} aria-label={label}>
+        {segments.map((s) =>
+          onSelect ? (
+            <button
+              type="button"
+              key={s.key}
+              className="zonestrip__seg"
+              style={{ width: `${Math.max(s.pct, 0.6)}%`, background: s.color }}
+              title={`${s.name} ${s.pct.toFixed(1)}% · 点击查看该强度的训练`}
+              aria-label={`${s.name} ${s.pct.toFixed(0)}%`}
+              onClick={() => onSelect(s.key)}
+            />
+          ) : (
+            <span
+              key={s.key}
+              className="zonestrip__seg"
+              style={{ width: `${Math.max(s.pct, 0.6)}%`, background: s.color }}
+              title={`${s.name} ${s.pct.toFixed(1)}%`}
+            />
+          ),
+        )}
       </div>
       <div className="row" style={{ justifyContent: 'space-between', fontSize: 11.5 }}>
         <span className="legend__item">

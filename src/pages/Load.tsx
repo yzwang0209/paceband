@@ -262,7 +262,7 @@ export function LoadPage({ analysis }: { analysis: Analysis }) {
               </h2>
               <span className="card__sub">按周一到周日；ACWR 取该周末端值</span>
             </div>
-            <div className="table-wrap" style={{ maxHeight: 420, overflow: 'auto' }}>
+            <div className="table-wrap" style={{ maxHeight: 420, overflow: 'auto' }} tabIndex={0} role="region" aria-label="周汇总表">
               <table className="table">
                 <thead>
                   <tr>
