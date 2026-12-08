@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage guide
+    url: https://github.com/yzwang0209/paceband/blob/main/docs/使用手册.md
+    about: Import paths, RPE, ACWR and common questions

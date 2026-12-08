@@ -1,5 +1,8 @@
 # 配速带 PaceBand
 
+[![CI](https://github.com/yzwang0209/paceband/actions/workflows/ci.yml/badge.svg)](https://github.com/yzwang0209/paceband/actions/workflows/ci.yml)
+[![Deploy](https://github.com/yzwang0209/paceband/actions/workflows/deploy.yml/badge.svg)](https://github.com/yzwang0209/paceband/actions/workflows/deploy.yml)
+
 > 导入跑步记录，算出「这一周你到底累不累」，并给出下周该加量、维持还是减量的理由。
 
 ![今日](docs/screenshots/today.png)
@@ -84,7 +87,7 @@ npm run build
 npm run preview     # http://localhost:4173
 ```
 
-其他命令：`npm test`（138 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
+其他命令：`npm test`（138 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run test:coverage`（逻辑/解析器覆盖率门槛）、`npm run test:e2e`（Playwright）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
 
 **启动不顺利**：
 
@@ -206,6 +209,7 @@ paceband/
 - [三种负荷模型](docs/models.md)
 - [指标定义（ACWR / 单调性 / 解耦 / 极化指数）](docs/metrics.md)
 - [数据格式与字段校验](docs/data-format.md)
+- [变更日志](CHANGELOG.md)
 
 ## License
 
