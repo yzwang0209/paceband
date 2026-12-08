@@ -225,7 +225,7 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
                 strokeWidth="1"
                 strokeDasharray={v === 1 ? '0' : '1 4'}
               />
-              <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="10.5" fontFamily="var(--font-mono)">
+              <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
                 {v.toFixed(1)}
               </text>
             </g>
@@ -281,7 +281,7 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
                   y={PAD.t + innerH + 17}
                   textAnchor={anchor}
                   fill={t.major ? 'var(--ink-soft)' : 'var(--muted-2)'}
-                  fontSize="10.5"
+                  fontSize="12"
                   fontFamily="var(--font-mono)"
                   letterSpacing="0.04em"
                 >

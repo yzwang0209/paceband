@@ -1,6 +1,6 @@
 /** 记录：筛选、搜索、批量删除、手工添加、导出 */
 import { useEffect, useMemo, useState } from 'react'
-import { Download, Plus, Search, Trash2, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Plus, Search, Trash2, X } from 'lucide-react'
 import type { Analysis } from '../lib/series'
 import type { Route, ZoneKey } from '../lib/router'
 import type { WorkoutAnalysis, WorkoutType } from '../lib/types'
@@ -16,6 +16,8 @@ import { Check } from 'lucide-react'
 
 const TYPES: WorkoutType[] = ['easy', 'long', 'tempo', 'interval', 'race', 'other']
 const ZONE_LABEL: Record<ZoneKey, string> = { low: '低强度', mid: '中等强度', high: '高强度' }
+/** 一页 20 条：49 条记录不再一次性铺 6500px，也避免移动端滚动到失去上下文 */
+const PAGE_SIZE = 20
 
 /** 以该次训练占比最大的三区作为「主导强度」 */
 function dominantZone(a: WorkoutAnalysis): ZoneKey | null {
@@ -47,10 +49,16 @@ export function RecordsPage({
   const [confirm, setConfirm] = useState(false)
   const [manualOpen, setManualOpen] = useState(false)
   const [zoneFilter, setZoneFilter] = useState<'all' | ZoneKey>(zone ?? 'all')
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
     setZoneFilter(zone ?? 'all')
   }, [zone])
+
+  // 筛选条件一变就回到第一页，避免停在一个已不存在的页码上
+  useEffect(() => {
+    setPage(1)
+  }, [query, type, range, hr, zoneFilter])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -74,6 +82,9 @@ export function RecordsPage({
   }, [analysis.analyses, query, type, range, hr, zoneFilter])
 
   const filteredLoad = filtered.reduce((s, a) => s + (a.load ?? 0), 0)
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const currentPage = Math.min(page, pageCount)
+  const pageItems = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
   const selectedIds = [...selected]
 
   const exportRecords = () => {
@@ -184,7 +195,7 @@ export function RecordsPage({
         </div>
 
         <WorkoutTable
-          analyses={filtered}
+          analyses={pageItems}
           selectable
           selected={selected}
           onToggle={(id) =>
@@ -196,13 +207,21 @@ export function RecordsPage({
             })
           }
           onToggleAll={() =>
-            setSelected((prev) => (prev.size === filtered.length ? new Set() : new Set(filtered.map((a) => a.workout.id))))
+            setSelected((prev) => {
+              const allOnPage = pageItems.every((a) => prev.has(a.workout.id))
+              const next = new Set(prev)
+              for (const a of pageItems) {
+                if (allOnPage) next.delete(a.workout.id)
+                else next.add(a.workout.id)
+              }
+              return next
+            })
           }
           onOpen={(id) => navigate({ name: 'workout', id })}
         />
 
         <div className="record-cards">
-          {filtered.map((a) => {
+          {pageItems.map((a) => {
             const w = a.workout
             const pace = w.distanceKm && w.distanceKm > 0.2 ? (w.durationMin * 60) / w.distanceKm : null
             return (
@@ -216,6 +235,7 @@ export function RecordsPage({
                     {w.date.slice(5).replace('-', '/')} 周{fmtWeekdayShort(w.date)}
                   </span>
                   <TypeLabel type={w.type} />
+                  <SourceBadge source={w.source} />
                 </div>
                 <div className="record-card__load">
                   {fmtLoad(a.load)}
@@ -226,9 +246,6 @@ export function RecordsPage({
                   <span>{fmtDuration(w.durationMin)}</span>
                   <span>{fmtPace(pace)}</span>
                   <span>{w.hasHr ? `${fmtHr(w.avgHr)} bpm` : w.rpe !== null ? `RPE ${w.rpe}` : '无心率'}</span>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'flex-end' }}>
-                  <SourceBadge source={w.source} />
                 </div>
               </div>
             )
@@ -254,6 +271,31 @@ export function RecordsPage({
           <span>批量删除需二次确认；删除后所有指标立即重算</span>
           <span className="spacer" />
           <span className="mono">共 {filtered.length} 条</span>
+          {pageCount > 1 ? (
+            <span className="pager">
+              <button
+                type="button"
+                className="pager__btn"
+                aria-label="上一页"
+                disabled={currentPage === 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+              >
+                <ChevronLeft aria-hidden />
+              </button>
+              <span className="mono pager__label">
+                {currentPage} / {pageCount}
+              </span>
+              <button
+                type="button"
+                className="pager__btn"
+                aria-label="下一页"
+                disabled={currentPage === pageCount}
+                onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+              >
+                <ChevronRight aria-hidden />
+              </button>
+            </span>
+          ) : null}
         </div>
       </section>
 

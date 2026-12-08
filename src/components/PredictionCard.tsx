@@ -27,7 +27,7 @@ export function PredictionCard({ analysis }: { analysis: Analysis }) {
           <span>
             需要一次 5–10 km 的尽力跑作基准。
             <br />
-            <span style={{ fontSize: 11.5, color: 'var(--muted-2)' }}>
+            <span style={{ fontSize: 12, color: 'var(--muted-2)' }}>
               有基准后会用 T₂ = T₁ × (D₂/D₁)^1.06 推算半马与全马。
             </span>
           </span>
@@ -40,7 +40,7 @@ export function PredictionCard({ analysis }: { analysis: Analysis }) {
               {fmtDayShort(p.baseDate)} · {p.baseDistanceKm.toFixed(2)} km · {fmtDuration(p.baseDurationMin)}
             </span>
             <span className="spacer" />
-            <span className="mono" style={{ fontSize: 11.5, color: 'var(--muted)' }}>
+            <span className="mono" style={{ fontSize: 12, color: 'var(--muted)' }}>
               等效 5K {fmtDuration(p.equivalent5kSec / 60)}
             </span>
           </div>
@@ -72,7 +72,7 @@ export function PredictionCard({ analysis }: { analysis: Analysis }) {
             <div className="row">
               <span className="label">指数敏感度（半马）</span>
               <span className="spacer" />
-              <span className="mono" style={{ fontSize: 10.5, color: 'var(--muted-2)' }}>
+              <span className="mono" style={{ fontSize: 12, color: 'var(--muted-2)' }}>
                 指数越小，预测越乐观
               </span>
             </div>

@@ -45,7 +45,7 @@ export function LoadBars({ weeks, height = HEIGHT }: { weeks: WeekPoint[]; heigh
         {ticks.map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeDasharray="1 4" />
-            <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="10.5" fontFamily="var(--font-mono)">
+            <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
               {v}
             </text>
           </g>
@@ -93,7 +93,7 @@ export function LoadBars({ weeks, height = HEIGHT }: { weeks: WeekPoint[]; heigh
                   y={PAD.t + innerH + 16}
                   textAnchor="middle"
                   fill={isCurrent ? 'var(--ink-soft)' : 'var(--muted-2)'}
-                  fontSize="10.5"
+                  fontSize="12"
                   fontFamily="var(--font-mono)"
                 >
                   {fmtDayShort(wk.start)}

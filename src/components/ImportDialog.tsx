@@ -484,7 +484,7 @@ export function ImportDialog({
                                 ))}
                               </select>
                             </td>
-                            <td style={{ fontSize: 11.5, color: basis === '心率' ? 'var(--muted)' : 'var(--amber)' }}>
+                            <td style={{ fontSize: 12, color: basis === '心率' ? 'var(--muted)' : 'var(--amber)' }}>
                               {basis ?? '—'}
                             </td>
                             <td className={`review-table__issue ${errors.length > 0 ? 'review-table__issue--error' : ''}`}>

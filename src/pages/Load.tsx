@@ -6,6 +6,7 @@ import type { LoadModel } from '../lib/types'
 import { useStore } from '../lib/store'
 import { useUI } from '../lib/ui'
 import { acwrLevel, acwrSeries } from '../lib/acwr'
+import { coverageReady, modelVerdict } from '../lib/modelVerdict'
 import { loadForModel } from '../lib/load'
 import { pearson } from '../lib/math'
 import {
@@ -53,11 +54,12 @@ export function LoadPage({ analysis }: { analysis: Analysis }) {
   }, [analysis, athlete])
 
   const baseline = modelStats[0]
+  // 与首页共用同一组数据充分性门槛：只有日历跨度、近 7 天没负荷时，不给任何模型下结论
+  const ready = coverageReady(analysis.coverage)
   const rows = modelStats.map((s) => ({
     ...s,
     r: s.model === 'banister' ? 1 : pearson(s.weekly, baseline?.weekly ?? []) ?? null,
-    verdict:
-      s.acwr === null ? '基线不足' : s.acwr > 1.5 ? '减量' : s.acwr > 1.3 ? '维持' : s.acwr < 0.8 ? '加量' : '维持',
+    verdict: modelVerdict(s.acwr, ready),
   }))
 
   const verdicts = new Set(rows.map((r) => r.verdict))
@@ -201,11 +203,17 @@ export function LoadPage({ analysis }: { analysis: Analysis }) {
               </h2>
               <span className="card__sub">量纲不同，只比较形状与相关性</span>
               <span className="card__actions">
-                {verdicts.size > 1 ? <Chip tone="warn">结论对模型敏感</Chip> : <Chip tone="good">结论一致</Chip>}
+                {!ready ? (
+                  <Chip tone="warn">数据不足，不给结论</Chip>
+                ) : verdicts.size > 1 ? (
+                  <Chip tone="warn">结论对模型敏感</Chip>
+                ) : (
+                  <Chip tone="good">结论一致</Chip>
+                )}
               </span>
             </div>
 
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="三模型对比表">
               <table className="table">
                 <thead>
                   <tr>
@@ -228,11 +236,11 @@ export function LoadPage({ analysis }: { analysis: Analysis }) {
                         <span className="table__sub">{MODEL_NOTE[r.model]}</span>
                       </td>
                       <td className="num">{Math.round(r.total)}</td>
-                      <td className="num">{r.acwr === null ? '—' : r.acwr.toFixed(2)}</td>
+                      <td className="num">{!ready || r.acwr === null ? '—' : r.acwr.toFixed(2)}</td>
                       <td>
-                        <Chip tone={levelTone(acwrLevel(r.acwr))}>{r.verdict}</Chip>
+                        <Chip tone={r.verdict === '数据不足' ? 'warn' : levelTone(acwrLevel(r.acwr))}>{r.verdict}</Chip>
                       </td>
-                      <td className="num">{r.model === 'banister' || r.r === null ? '—' : r.r.toFixed(3)}</td>
+                      <td className="num">{!ready || r.model === 'banister' || r.r === null ? '—' : r.r.toFixed(3)}</td>
                       <td>
                         <Sparkline values={r.weekly.slice(-12)} color={r.model === analysis.model ? 'var(--orange)' : 'var(--cyan)'} />
                       </td>
@@ -245,9 +253,11 @@ export function LoadPage({ analysis }: { analysis: Analysis }) {
             <div className="card__foot">
               <Info width={13} height={13} aria-hidden />
               <span>
-                {verdicts.size > 1
-                  ? '当前负荷处在临界区：换一种加权方式就会改变结论，说明「加不加量」本身没有唯一答案，应结合体感与睡眠。'
-                  : '三种模型给出同一个方向，说明当前负荷状态不依赖算法选择。'}
+                {!ready
+                  ? `近 7 天负荷为 ${Math.round(analysis.coverage.recent7Load)}，有记录 ${analysis.coverage.observedDays} 天；ACWR 会趋近 0，但这不等于「该加量」。先确认是计划休息还是缺记录。`
+                  : verdicts.size > 1
+                    ? '当前负荷处在临界区：换一种加权方式就会改变结论，说明「加不加量」本身没有唯一答案，应结合体感与睡眠。'
+                    : '三种模型给出同一个方向，说明当前负荷状态不依赖算法选择。'}
               </span>
             </div>
           </section>

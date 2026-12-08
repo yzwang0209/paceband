@@ -46,6 +46,24 @@ test.describe('核心流程', () => {
     await expect(page.locator('body')).not.toContainText('加量 0.00')
   })
 
+  test('Load 页在无近期训练时不给模型判定', async ({ page }) => {
+    await page.goto('/')
+    await loadDemo(page)
+    await openImport(page)
+    await page.locator('input[type=file]').first().setInputFiles(FIT)
+    await expect(page.getByRole('button', { name: '导入 1 条' })).toBeVisible({ timeout: 30_000 })
+    await page.getByRole('button', { name: '导入 1 条' }).click()
+
+    await page.getByRole('link', { name: '负荷' }).click()
+    const models = page.locator('.card', { hasText: '三种模型' })
+    await expect(models).toContainText('数据不足，不给结论')
+    await expect(models).not.toContainText('结论一致')
+
+    const acwr = models.locator('tbody tr td:nth-child(3)')
+    await expect(acwr).toHaveText(['—', '—', '—'])
+    await expect(models.locator('tbody tr td:nth-child(4)')).toHaveText(['数据不足', '数据不足', '数据不足'])
+  })
+
   test('导入弹窗焦点被困在内部，关闭后回到触发按钮', async ({ page }) => {
     await page.goto('/')
     const trigger = await openImport(page)

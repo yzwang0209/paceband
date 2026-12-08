@@ -25,6 +25,8 @@ export function TodayPage({
   navigate: (r: Route) => void
   isDemo: boolean
 }) {
+  const openImport = useUI((s) => s.openImport)
+
   if (!analysis.hasData) {
     return (
       <div className="page">
@@ -46,7 +48,6 @@ export function TodayPage({
   const zoneHrShare = analysis.coverage.zoneHrShare
   const estimatedZones = zoneHrShare < 0.8
   const zoneLabel = zoneHrShare < 0.5 ? '估算区间' : '部分估算'
-  const openImport = useUI((s) => s.openImport)
   const countByDate = new Map(analysis.days.map((d) => [d.date, d.count]))
   const coverageDays = Array.from({ length: 28 }, (_, i) => addDays(analysis.asOf, i - 27))
   const coveredDays = coverageDays.filter((d) => (countByDate.get(d) ?? 0) > 0).length

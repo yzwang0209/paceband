@@ -147,7 +147,7 @@ export function WeekCard({ analysis, onOpenRecords }: { analysis: Analysis; onOp
           <ArrowRight aria-hidden />
         </button>
         <span className="spacer" />
-        <span style={{ fontSize: 10.5, color: 'var(--muted-2)' }}>ACWR 用滚动 7 天，与自然周不同</span>
+        <span style={{ fontSize: 12, color: 'var(--muted-2)' }}>ACWR 用滚动 7 天，与自然周不同</span>
       </div>
 
       {open ? (

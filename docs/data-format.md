@@ -63,13 +63,13 @@
 | 采样 | `record.timestamp / heart_rate / speed / cadence / altitude`，10 秒或 1 秒粒度均可 |
 | 类型 | `session.sport = running` → 跑步；其他运动按 `other` 导入并警告 |
 
-- 坐标（`position_lat/long`）不读取；海拔（`altitude` / `enhanced_altitude`）读取，用于 GAP。
+- 坐标（`position_lat/long`）默认不读取；只有文件缺少设备距离时才用于内存距离兜底，算完即丢弃，不写入 Workout、不上传。海拔（`altitude` / `enhanced_altitude`）读取，用于 GAP。
 - 多次运动会话只导入第一段，并给出警告。
 - 时长 < 1 分钟视为无效文件。
 
 ## 4. GPX
 
-用 `DOMParser` 解析，**完全不读取 `lat` / `lon` 属性**（隐私优先）。
+用 `DOMParser` 解析。**坐标默认不读取**；只有缺少设备距离时才在内存中用 `lat` / `lon` 算一次距离，算完即丢弃（隐私优先）。
 
 | 目标 | 来源 |
 |---|---|
@@ -84,10 +84,10 @@
 GPX 通常没有距离。处理顺序：
 
 1. 设备声明了 `totalDistance` → 直接用（小米运动健康会带这个字段）；
-2. 没有声明 → 用 `lat/lon` 在内存中算 Haversine 距离，导入后标注「按坐标估算，可能偏低」；
+2. 没有声明 → 用 `lat/lon` 在内存中算 Haversine 距离（唯一会读坐标的分支），导入后标注「按坐标估算，可能偏低」；
 3. 两者都没有 → 要求用户补一次距离。
 
-坐标不写入 Workout、不上传；只有第 2 种情况才读取。
+坐标在任何情况下都不写入 Workout、不上传；只有第 2 种情况会在内存中读取。
 
 如果轨迹里有 >30 秒的间隔，会提示「含约 X 秒停顿或信号中断，时长按总时长计算」。当前不做自动剔除，避免把真实慢跑误删。
 

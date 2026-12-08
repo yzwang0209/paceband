@@ -1,0 +1,9 @@
+dist
+coverage
+node_modules
+.shots
+test-results
+playwright-report
+manual-test
+package-lock.json
+docs/screenshots

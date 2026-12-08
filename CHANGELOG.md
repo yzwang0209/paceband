@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.2.2 — 2026-12-09
+
+### Fixed
+
+- **Load page baseline**: the three-model table now shares the same sufficiency gate as Today. With no load in the last 7 days or fewer than 8 observed days, ACWR shows `—`, verdicts show “数据不足”, and the card no longer claims “结论一致”. Correlation with Banister is hidden in that state.
+- **Mobile import button**: the icon-only top-bar button now has an accessible name, so screen readers and axe no longer see an unnamed button.
+- **Conditional hook**: `Today` called `useUI` after an early return; moved it above the empty-state branch to keep hook order stable.
+
+### Changed
+
+- **Typography**: functional labels, chart ticks, badges and metadata now use at least 12px. Leaf text nodes below 12px on Today and Records dropped from 78/118 to 0 at both 1440px and 390px.
+- **Records list**: paginated at 20 items per page for both the table and mobile cards; source badge appears once per card; the footer keeps total count and pager.
+- **Privacy wording**: FIT/GPX/TCX sections now consistently say coordinates are only read for in-memory distance fallback, never stored or uploaded.
+- **Domain limits**: documents that Edwards uses Karvonen `%HRR` rather than the original `%HRmax` zones, and that ACWR thresholds plus the 8-day gate are heuristics without clinical review or user studies.
+
+### Engineering
+
+- Added ESLint and Prettier configuration plus `lint` / `format` scripts; CI runs `lint` and `typecheck`.
+- Added `@axe-core/playwright`; E2E now fails on critical/serious axe violations across Today, Records, Load and the import dialog at desktop and 390px.
+- Added `check:contrast` to the deploy workflow.
+- Parser boundary tests for GPX `totalDistance` / pauses / malformed XML and TCX 1970 placeholders / missing laps.
+
 ## 1.2.1 — 2026-12-08
 
 ### Fixed

@@ -48,7 +48,7 @@ export function ZoneStrip({ triple, onSelect }: { triple: ZoneTriple; onSelect?:
           ),
         )}
       </div>
-      <div className="row" style={{ justifyContent: 'space-between', fontSize: 11.5 }}>
+      <div className="row" style={{ justifyContent: 'space-between', fontSize: 12 }}>
         <span className="legend__item">
           <i className="dot" style={{ background: COLORS.low }} /> 低 {pct.low.toFixed(0)}%
         </span>
@@ -105,7 +105,7 @@ export function PiNote({ pi }: { pi: number | null }) {
       <span>
         极化指数 <strong>{pi === null ? '—' : pi.toFixed(0)}</strong> · {piLabel(pi)}
         <br />
-        <span style={{ color: 'var(--muted)', fontSize: 11.5 }}>
+        <span style={{ color: 'var(--muted)', fontSize: 12 }}>
           PI = (低强度% + 高强度%) − 中等强度%；&gt;20 两极化，−20…20 金字塔，&lt;−20 中等强度过多。
         </span>
       </span>

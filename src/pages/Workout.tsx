@@ -342,7 +342,7 @@ export function WorkoutPage({
                 <span>
                   不满足计算条件。
                   <br />
-                  <span style={{ fontSize: 11.5 }}>
+                  <span style={{ fontSize: 12 }}>
                     需要：时长 ≥ 40 分钟、类型为轻松/长距离/节奏、前后半程各有 ≥ 8 分钟的心率与速度采样。
                   </span>
                 </span>

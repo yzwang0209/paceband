@@ -87,7 +87,7 @@ npm run build
 npm run preview     # http://localhost:4173
 ```
 
-其他命令：`npm test`（139 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run test:coverage`（逻辑/解析器覆盖率门槛）、`npm run test:e2e`（Playwright）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
+其他命令：`npm test`（146 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run test:coverage`（逻辑/解析器覆盖率门槛）、`npm run test:e2e`（Playwright，含 axe 可访问性扫描）、`npm run lint`（ESLint）、`npm run format`（Prettier）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
 
 **启动不顺利**：
 
@@ -186,7 +186,7 @@ paceband/
 │  ├─ pages/             # 今日 / 负荷 / 单次 / 记录 / 说明
 │  └─ styles/            # tokens / base / app
 ├─ public/samples/       # 3 个示例文件（合成）
-├─ tests/                # 139 个公开测试 + 7 个本地夹具（缺失时跳过）
+├─ tests/                # 146 个公开测试 + 7 个本地夹具（缺失时跳过）
 └─ docs/                 # 架构、模型、指标、数据格式、使用手册
 ```
 
@@ -201,6 +201,9 @@ paceband/
 - RPE 是主观值，通用表只是群体平均；有 ≥4 对「RPE + 心率」才会启用个人校准
 - 能量消耗按 ACSM 方程与体重估算，只作展示，不进入 ACWR
 - Riegel 会高估长距离成绩，所以同时给出保守指数
+- Edwards 用 Karvonen `%HRR` 五区，而不是原始定义的 `%HRmax` 五区；两种口径在静息心率偏高时会给出不同的区间时间
+- ACWR 的 `0.8 / 1.3 / 1.5` 阈值与「至少 8 天有记录」门槛是经验规则；结论未经教练或运动医学复核，也没有真实用户研究
+- 数据只在本地计算，但结论不构成医疗建议；有伤病史请先咨询专业人士
 
 ## 文档
 

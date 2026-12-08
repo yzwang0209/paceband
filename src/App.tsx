@@ -175,7 +175,13 @@ export function App() {
             >
               <Settings2 aria-hidden />
             </button>
-            <button type="button" className="btn" onClick={() => ui.openImport('guide')}>
+            <button
+              type="button"
+              className="btn"
+              aria-label="导入记录"
+              title="导入记录"
+              onClick={() => ui.openImport('guide')}
+            >
               <UploadCloud aria-hidden />
               <span>导入记录</span>
             </button>
