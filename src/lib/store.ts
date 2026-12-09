@@ -134,7 +134,10 @@ export const useStore = create<StoreState>()(
        * 旧记录补 null，避免界面出现 undefined；新字段一律可空，不做猜测性填充。
        */
       migrate: (persisted, version) => {
-        const state = persisted as { workouts?: (Partial<Workout> & Record<string, unknown>)[]; athlete?: Athlete }
+        const state = persisted as {
+          workouts?: (Partial<Workout> & Record<string, unknown>)[]
+          athlete?: Athlete
+        }
         if (version < 2) {
           state.workouts = (state.workouts ?? []).map((w) => ({
             ...w,
@@ -145,7 +148,10 @@ export const useStore = create<StoreState>()(
               : null,
           }))
           if (state.athlete) {
-            state.athlete = { ...state.athlete, thresholdPaceSecPerKm: state.athlete.thresholdPaceSecPerKm ?? null }
+            state.athlete = {
+              ...state.athlete,
+              thresholdPaceSecPerKm: state.athlete.thresholdPaceSecPerKm ?? null,
+            }
           }
         }
         return state as never

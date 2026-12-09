@@ -26,7 +26,10 @@ function openDb(): Promise<IDBDatabase | null> {
   return dbPromise
 }
 
-async function withStore<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore) => IDBRequest<T>): Promise<T | null> {
+async function withStore<T>(
+  mode: IDBTransactionMode,
+  fn: (store: IDBObjectStore) => IDBRequest<T>,
+): Promise<T | null> {
   const db = await openDb()
   if (!db) return null
   return new Promise((resolve) => {

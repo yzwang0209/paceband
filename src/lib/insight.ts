@@ -63,7 +63,8 @@ export function buildSessionInsight(analysis: Analysis): SessionInsight | null {
       const halves = halfComparison(splits.splits)
       if (halves) {
         if (Math.abs(halves.deltaPct) < 1.5) pacing = '前后半程配速基本稳定。'
-        else pacing = `后半程比前半程${halves.deltaPct > 0 ? '慢' : '快'} ${Math.abs(halves.deltaPct).toFixed(1)}%。`
+        else
+          pacing = `后半程比前半程${halves.deltaPct > 0 ? '慢' : '快'} ${Math.abs(halves.deltaPct).toFixed(1)}%。`
       }
     }
   }

@@ -94,12 +94,7 @@ describe('单次训练解读', () => {
   })
 
   it('没有距离时标记需要补距离', () => {
-    const a = buildAnalysis(
-      [run({ distanceKm: null, loadBasis: 'none' })],
-      ATHLETE,
-      'banister',
-      '2026-12-07',
-    )
+    const a = buildAnalysis([run({ distanceKm: null, loadBasis: 'none' })], ATHLETE, 'banister', '2026-12-07')
     const insight = buildSessionInsight(a)!
     expect(insight.needsDistance).toBe(true)
     expect(insight.detail).toContain('没有可用负荷')

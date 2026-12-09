@@ -41,15 +41,23 @@ export function WorkoutTable({
                 </button>
               </th>
             ) : null}
-            <th scope="col" className="col-date">日期</th>
-            <th scope="col" className="col-type">类型</th>
+            <th scope="col" className="col-date">
+              日期
+            </th>
+            <th scope="col" className="col-type">
+              类型
+            </th>
             <th scope="col">距离</th>
             <th scope="col">时长</th>
             {compact ? null : <th scope="col">配速</th>}
             {compact ? null : <th scope="col">心率</th>}
             <th scope="col">负荷</th>
             <th scope="col">来源</th>
-            {compact ? <th scope="col" aria-label="打开" /> : null}
+            {compact ? (
+              <th scope="col">
+                <span className="sr-only">打开</span>
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody>
@@ -95,7 +103,9 @@ export function WorkoutTable({
                 {compact ? null : (
                   <td className="num">
                     {fmtHr(w.avgHr)}
-                    {!w.hasHr ? <span className="table__sub">{w.rpe !== null ? `RPE ${w.rpe}` : '估算'}</span> : null}
+                    {!w.hasHr ? (
+                      <span className="table__sub">{w.rpe !== null ? `RPE ${w.rpe}` : '估算'}</span>
+                    ) : null}
                   </td>
                 )}
                 <td className="num">{fmtLoad(a.load)}</td>

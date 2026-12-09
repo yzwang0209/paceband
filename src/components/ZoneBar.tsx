@@ -14,7 +14,11 @@ export function ZoneStrip({ triple, onSelect }: { triple: ZoneTriple; onSelect?:
   const pct = triplePct(triple)
   const total = triple.low + triple.mid + triple.high
   if (total <= 0.01) {
-    return <div className="chart-empty" style={{ minHeight: 80 }}>本周还没有带心率的训练，无法切分强度。</div>
+    return (
+      <div className="chart-empty" style={{ minHeight: 80 }}>
+        本周还没有带心率的训练，无法切分强度。
+      </div>
+    )
   }
   const label = `低强度 ${pct.low.toFixed(0)}%，中等 ${pct.mid.toFixed(0)}%，高强度 ${pct.high.toFixed(0)}%`
   const segments = (['low', 'mid', 'high'] as const).map((k) => ({

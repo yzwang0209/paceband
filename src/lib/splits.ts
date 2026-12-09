@@ -165,7 +165,9 @@ export function buildSplits(w: Workout): SplitsResult | null {
       durationSec,
       pace: durationSec / 1,
       gapPace:
-        gapInfo?.method === 'samples' && stats.gapSpeed !== null ? 1000 / stats.gapSpeed : (gapInfo?.gapPace ?? null),
+        gapInfo?.method === 'samples' && stats.gapSpeed !== null
+          ? 1000 / stats.gapSpeed
+          : (gapInfo?.gapPace ?? null),
       avgHr: stats.hr,
       avgCadence: stats.cadence,
     })
@@ -184,13 +186,20 @@ export function buildSplits(w: Workout): SplitsResult | null {
       durationSec,
       pace: durationSec / (rest / 1000),
       gapPace:
-        gapInfo?.method === 'samples' && stats.gapSpeed !== null ? 1000 / stats.gapSpeed : (gapInfo?.gapPace ?? null),
+        gapInfo?.method === 'samples' && stats.gapSpeed !== null
+          ? 1000 / stats.gapSpeed
+          : (gapInfo?.gapPace ?? null),
       avgHr: stats.hr,
       avgCadence: stats.cadence,
     })
   }
 
-  return { splits, method: 'samples', totalKm: total / 1000, calibrationPct: Math.round(calibration * 10) / 10 }
+  return {
+    splits,
+    method: 'samples',
+    totalKm: total / 1000,
+    calibrationPct: Math.round(calibration * 10) / 10,
+  }
 }
 
 /** 前后半程对比（按分段时间加权），用于无采样时的粗略展示 */

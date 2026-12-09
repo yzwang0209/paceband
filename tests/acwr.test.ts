@@ -43,7 +43,9 @@ describe('ACWR rolling', () => {
 
 describe('bootstrap 置信带', () => {
   it('区间包含中心值且左右有序', () => {
-    const window = [0, 40, 60, 0, 120, 80, 0, 30, 0, 90, 50, 0, 40, 110, 0, 20, 70, 0, 60, 30, 0, 80, 40, 0, 50, 0, 100, 30]
+    const window = [
+      0, 40, 60, 0, 120, 80, 0, 30, 0, 90, 50, 0, 40, 110, 0, 20, 70, 0, 60, 30, 0, 80, 40, 0, 50, 0, 100, 30,
+    ]
     const band = bootstrapBand(window, 300, 400)
     expect(band).not.toBeNull()
     expect(band![0]).toBeLessThan(band![1])

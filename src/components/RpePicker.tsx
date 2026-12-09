@@ -34,7 +34,9 @@ export function RpePicker({ workout, onSelect }: { workout: Workout; onSelect?: 
           </button>
         ))}
       </div>
-      <p className="rpe-picker__note">没有心率时，RPE 比按训练类型猜更可靠；填一次，负荷会改用 RPE 估算。有心率记录时还能用于个人校准。</p>
+      <p className="rpe-picker__note">
+        没有心率时，RPE 比按训练类型猜更可靠；填一次，负荷会改用 RPE 估算。有心率记录时还能用于个人校准。
+      </p>
     </div>
   )
 }

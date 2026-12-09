@@ -54,7 +54,8 @@ const TABS: { key: ImportTab; label: string; icon: typeof Compass }[] = [
 
 const TAB_SUB: Record<ImportTab, string> = {
   guide: '按你记录的方式选一条路，里面写了从哪导出、导出哪一种。',
-  files: 'FIT / GPX / TCX / CSV 都在本地解析，文件不会离开这台设备；只读取时间、心率、速度、步频、海拔，坐标只用于算距离、算完即丢弃。',
+  files:
+    'FIT / GPX / TCX / CSV 都在本地解析，文件不会离开这台设备；只读取时间、心率、速度、步频、海拔，坐标只用于算距离、算完即丢弃。',
   manual: '没有文件也能记：填时长即可；有心率最准，没有心率就填 RPE 或距离。',
 }
 
@@ -114,9 +115,7 @@ export function ImportDialog({
       setFiles((prev) =>
         prev.map((f) => {
           const failed = outcome.failures.find((x) => x.file === f.name)
-          return failed
-            ? { ...f, status: 'error', message: failed.message }
-            : { ...f, status: 'ok' }
+          return failed ? { ...f, status: 'error', message: failed.message } : { ...f, status: 'ok' }
         }),
       )
       setBusy(false)
@@ -208,7 +207,13 @@ export function ImportDialog({
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="modal modal--wide" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <div
+        className="modal modal--wide"
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="import-title"
+      >
         <div className="modal__panel">
           <div className="modal__head">
             <div>
@@ -290,11 +295,15 @@ export function ImportDialog({
                 >
                   <div className="drop__title">把文件拖到这里，或点击选择</div>
                   <div className="drop__hint">
-                    一次可以导入多个文件；同一天、时长与距离相同的记录会自动判为重复并跳过。
-                    GPX 若没有心率，请补充距离，负荷将按配速估算。
+                    一次可以导入多个文件；同一天、时长与距离相同的记录会自动判为重复并跳过。 GPX
+                    若没有心率，请补充距离，负荷将按配速估算。
                   </div>
                   <div className="drop__actions">
-                    <button type="button" className="btn btn--primary" onClick={() => inputRef.current?.click()}>
+                    <button
+                      type="button"
+                      className="btn btn--primary"
+                      onClick={() => inputRef.current?.click()}
+                    >
                       <UploadCloud aria-hidden />
                       选择文件
                     </button>
@@ -373,7 +382,11 @@ export function ImportDialog({
                   {blocked.length > 0 ? <Chip tone="risk">{blocked.length} 条需修正</Chip> : null}
                   {failures.length > 0 ? <Chip tone="warn">{failures.length} 个文件失败</Chip> : null}
                   <span className="spacer" />
-                  <button type="button" className="btn btn--sm btn--quiet" onClick={() => inputRef.current?.click()}>
+                  <button
+                    type="button"
+                    className="btn btn--sm btn--quiet"
+                    onClick={() => inputRef.current?.click()}
+                  >
                     继续添加
                   </button>
                 </div>
@@ -390,7 +403,13 @@ export function ImportDialog({
                   </div>
                 ) : null}
 
-                <div className="table-wrap table-wrap--fade" style={{ maxHeight: '46vh', overflow: 'auto' }} tabIndex={0} role="region" aria-label="待导入记录表">
+                <div
+                  className="table-wrap table-wrap--fade"
+                  style={{ maxHeight: '46vh', overflow: 'auto' }}
+                  tabIndex={0}
+                  role="region"
+                  aria-label="待导入记录表"
+                >
                   <table className="review-table">
                     <thead>
                       <tr>
@@ -413,7 +432,13 @@ export function ImportDialog({
                         const warns = issues.filter((i) => i.level === 'warn')
                         const message = errors[0]?.message ?? warns[0]?.message ?? row.draft.warnings[0] ?? ''
                         const basis =
-                          workout === null ? null : workout.hasHr ? '心率' : workout.rpe !== null ? `RPE ${workout.rpe}` : '配速估算'
+                          workout === null
+                            ? null
+                            : workout.hasHr
+                              ? '心率'
+                              : workout.rpe !== null
+                                ? `RPE ${workout.rpe}`
+                                : '配速估算'
                         return (
                           <tr key={row.key}>
                             <td>
@@ -423,7 +448,9 @@ export function ImportDialog({
                                 aria-label={row.include ? '取消这条' : '选择这条'}
                                 aria-pressed={row.include}
                                 onClick={() =>
-                                  setRows((prev) => prev.map((r) => (r.key === row.key ? { ...r, include: !r.include } : r)))
+                                  setRows((prev) =>
+                                    prev.map((r) => (r.key === row.key ? { ...r, include: !r.include } : r)),
+                                  )
                                 }
                               >
                                 <Check aria-hidden />
@@ -436,7 +463,9 @@ export function ImportDialog({
                                 aria-label="训练类型"
                                 onChange={(e) =>
                                   setRows((prev) =>
-                                    prev.map((r) => (r.key === row.key ? { ...r, type: e.target.value as WorkoutType } : r)),
+                                    prev.map((r) =>
+                                      r.key === row.key ? { ...r, type: e.target.value as WorkoutType } : r,
+                                    ),
                                   )
                                 }
                               >
@@ -447,7 +476,9 @@ export function ImportDialog({
                                 ))}
                               </select>
                             </td>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted)' }}>
+                            <td
+                              style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted)' }}
+                            >
                               {Math.round(row.draft.durationMin)}′
                             </td>
                             <td>
@@ -460,11 +491,17 @@ export function ImportDialog({
                                 placeholder={workout?.hasHr ? '可空' : '必填'}
                                 aria-label="距离（公里）"
                                 onChange={(e) =>
-                                  setRows((prev) => prev.map((r) => (r.key === row.key ? { ...r, distance: e.target.value } : r)))
+                                  setRows((prev) =>
+                                    prev.map((r) =>
+                                      r.key === row.key ? { ...r, distance: e.target.value } : r,
+                                    ),
+                                  )
                                 }
                               />
                             </td>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted)' }}>
+                            <td
+                              style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted)' }}
+                            >
                               {workout?.avgHr ?? '—'}
                             </td>
                             <td>
@@ -473,7 +510,9 @@ export function ImportDialog({
                                 aria-label="RPE（1–10）"
                                 style={{ minWidth: 58 }}
                                 onChange={(e) =>
-                                  setRows((prev) => prev.map((r) => (r.key === row.key ? { ...r, rpe: e.target.value } : r)))
+                                  setRows((prev) =>
+                                    prev.map((r) => (r.key === row.key ? { ...r, rpe: e.target.value } : r)),
+                                  )
                                 }
                               >
                                 <option value="">—</option>
@@ -484,10 +523,17 @@ export function ImportDialog({
                                 ))}
                               </select>
                             </td>
-                            <td style={{ fontSize: 12, color: basis === '心率' ? 'var(--muted)' : 'var(--amber)' }}>
+                            <td
+                              style={{
+                                fontSize: 12,
+                                color: basis === '心率' ? 'var(--muted)' : 'var(--amber)',
+                              }}
+                            >
                               {basis ?? '—'}
                             </td>
-                            <td className={`review-table__issue ${errors.length > 0 ? 'review-table__issue--error' : ''}`}>
+                            <td
+                              className={`review-table__issue ${errors.length > 0 ? 'review-table__issue--error' : ''}`}
+                            >
                               {message}
                             </td>
                           </tr>
@@ -500,7 +546,8 @@ export function ImportDialog({
                 <p className="field__hint scroll-hint">左右滑动表格可查看「依据」与提示</p>
                 <p className="field__hint" style={{ marginTop: 10, display: 'flex', gap: 6 }}>
                   <Info width={13} height={13} aria-hidden style={{ flexShrink: 0, marginTop: 2 }} />
-                  没有心率的记录优先用 RPE 估算；不填 RPE 才按配速估算。有心率的行填 RPE 可用于个人校准。界面会标注「估算」，两者都没有的行不参与负荷统计。
+                  没有心率的记录优先用 RPE 估算；不填 RPE 才按配速估算。有心率的行填 RPE
+                  可用于个人校准。界面会标注「估算」，两者都没有的行不参与负荷统计。
                 </p>
               </>
             ) : null}
@@ -514,7 +561,12 @@ export function ImportDialog({
               <button type="button" className="btn btn--ghost" onClick={onClose}>
                 取消
               </button>
-              <button type="button" className="btn btn--primary" onClick={onConfirm} disabled={importable.length === 0}>
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={onConfirm}
+                disabled={importable.length === 0}
+              >
                 <CheckCircle2 aria-hidden />
                 导入 {included.filter((p) => p.row.include).length} 条
               </button>
@@ -531,13 +583,22 @@ export function ImportDialog({
           ) : (
             <div className="modal__foot">
               <span className="field__hint" style={{ marginRight: 'auto' }}>
-                {busy ? '正在解析…' : tab === 'manual' ? '只填时长也能记，但不参与负荷；补距离或 RPE 后可算' : '支持多选，单文件上限 60 MB'}
+                {busy
+                  ? '正在解析…'
+                  : tab === 'manual'
+                    ? '只填时长也能记，但不参与负荷；补距离或 RPE 后可算'
+                    : '支持多选，单文件上限 60 MB'}
               </span>
               <button type="button" className="btn btn--ghost" onClick={onClose}>
                 取消
               </button>
               {tab === 'manual' ? (
-                <button type="submit" form="import-manual-form" className="btn btn--primary" disabled={!manualCanSave}>
+                <button
+                  type="submit"
+                  form="import-manual-form"
+                  className="btn btn--primary"
+                  disabled={!manualCanSave}
+                >
                   <Check aria-hidden />
                   添加
                 </button>

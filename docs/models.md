@@ -11,10 +11,10 @@ Banister 等人（1975）提出的经典模型，假设负荷随心率储备呈�
 TRIMP = t × ΔHR × k × e^(c·ΔHR)
 ```
 
-| 性别 | k | c |
-|---|---|---|
-| 男 | 0.64 | 1.92 |
-| 女 | 0.86 | 1.67 |
+| 性别 | k    | c    |
+| ---- | ---- | ---- |
+| 男   | 0.64 | 1.92 |
+| 女   | 0.86 | 1.67 |
 
 实现细节：
 
@@ -49,11 +49,11 @@ TRIMP = Z1×1 + Z2×2 + Z3×3
 
 **三区映射**：本工具没有通气阈数据，因此沿用展示用的三区聚合：
 
-| Lucia 区 | 五区来源 | 近似强度 |
-|---|---|---|
-| Z1 | Z1 + Z2 | ≤ 70% HRR（≤ 约 80% HRmax） |
-| Z2 | Z3 + Z4 | 70–90% HRR |
-| Z3 | Z5 | > 90% HRR |
+| Lucia 区 | 五区来源 | 近似强度                    |
+| -------- | -------- | --------------------------- |
+| Z1       | Z1 + Z2  | ≤ 70% HRR（≤ 约 80% HRmax） |
+| Z2       | Z3 + Z4  | 70–90% HRR                  |
+| Z3       | Z5       | > 90% HRR                   |
 
 这是一次**明确的近似**：Lucia 原文以血乳酸/通气阈为界，本实现用储备心率百分比替代，论文与界面均需注明。
 
@@ -68,14 +68,14 @@ TRIMP = Z1×1 + Z2×2 + Z3×3
 3. **阈值配速**：设置里填「约能坚持 1 小时的配速」后，`%HRR ≈ 0.85 × GAP 速度 / 阈值速度`，截断在 45%–105%。置信度 medium。
 4. **按类型兜底**：以上都没有时取保守值。置信度 low。
 
-| 类型 | %HRR |
-|---|---|
+| 类型   | %HRR |
+| ------ | ---- |
 | 轻松跑 | 0.62 |
 | 长距离 | 0.66 |
 | 节奏跑 | 0.82 |
-| 间歇 | 0.90 |
-| 比赛 | 0.93 |
-| 其他 | 0.65 |
+| 间歇   | 0.90 |
+| 比赛   | 0.93 |
+| 其他   | 0.65 |
 
 5. 既无心率、又无 RPE、又无距离 → **不计算负荷**，只计次数与时长，不进入 ACWR 分子。
 
@@ -92,9 +92,9 @@ TRIMP = Z1×1 + Z2×2 + Z3×3
 
 输入用 CR10（1–10），不是 Borg 6–20。通用映射：
 
-| RPE | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| %HRR | 40 | 45 | 50 | 55 | 62 | 68 | 75 | 82 | 89 | 95 |
+| RPE  | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8   | 9   | 10  |
+| ---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| %HRR | 40  | 45  | 50  | 55  | 62  | 68  | 75  | 82  | 89  | 95  |
 
 - 个人校准：≥4 对「RPE + 平均心率」，线性回归，要求斜率 > 0、R² ≥ 0.25；预测截断在 35%–105% HRR。
 - `sRPE = RPE × 分钟`，单位 AU，仅作展示。负荷仍先映射成 %HRR 再走 TRIMP，保证与心率记录同一量纲；直接把 sRPE 混进 ACWR 会因量纲不同而失真。
@@ -166,10 +166,10 @@ kcal = VO2 × 体重(kg) / 1000 × 5 × 分钟
 
 ## 参考文献
 
-- Banister EW, Calvert TW, Savage MV, Bach A. A systems model of training for athletic performance. *Aust J Sports Med*. 1975.
-- Edwards S. High performance training and racing. In: *The Heart Rate Monitor Book*. 1993.
-- Lucia A, Hoyos J, Santalla A, Earnest C, Chicharro JL. Tour de France versus Vuelta a España: which is harder? *Med Sci Sports Exerc*. 2003.
-- Impellizzeri FM, Rampinini E, Coutts AJ, Sassi A, Marcora SM. Use of RPE-based training load in soccer. *Med Sci Sports Exerc*. 2004.
-- Foster C, Florhaug JA, Franklin J, et al. A new approach to monitoring exercise training. *J Strength Cond Res*. 2001.
-- Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. *J Appl Physiol*. 2002.
-- American College of Sports Medicine. *ACSM's Guidelines for Exercise Testing and Prescription*. 11th ed. 2018.
+- Banister EW, Calvert TW, Savage MV, Bach A. A systems model of training for athletic performance. _Aust J Sports Med_. 1975.
+- Edwards S. High performance training and racing. In: _The Heart Rate Monitor Book_. 1993.
+- Lucia A, Hoyos J, Santalla A, Earnest C, Chicharro JL. Tour de France versus Vuelta a España: which is harder? _Med Sci Sports Exerc_. 2003.
+- Impellizzeri FM, Rampinini E, Coutts AJ, Sassi A, Marcora SM. Use of RPE-based training load in soccer. _Med Sci Sports Exerc_. 2004.
+- Foster C, Florhaug JA, Franklin J, et al. A new approach to monitoring exercise training. _J Strength Cond Res_. 2001.
+- Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. _J Appl Physiol_. 2002.
+- American College of Sports Medicine. _ACSM's Guidelines for Exercise Testing and Prescription_. 11th ed. 2018.

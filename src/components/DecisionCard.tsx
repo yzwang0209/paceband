@@ -27,7 +27,10 @@ export function DecisionCard({
   observedDays: number
   isDemo: boolean
 }) {
-  const tone = decision.verdict === 'insufficient' ? 'decision--muted' : (TONE_CLASS[decision.level] ?? 'decision--neutral')
+  const tone =
+    decision.verdict === 'insufficient'
+      ? 'decision--muted'
+      : (TONE_CLASS[decision.level] ?? 'decision--neutral')
   return (
     <section className={`card decision ${tone}`} aria-labelledby="decision-verb">
       <PulseDeco className="decision__deco" />
@@ -37,7 +40,9 @@ export function DecisionCard({
         {isDemo ? <Chip tone="warn">示例</Chip> : null}
         <span className="spacer" />
         <span className="label">
-          {observedDays < historyDays ? `记录 ${observedDays} 天 · 跨度 ${historyDays} 天` : `基线 ${historyDays} 天`}
+          {observedDays < historyDays
+            ? `记录 ${observedDays} 天 · 跨度 ${historyDays} 天`
+            : `基线 ${historyDays} 天`}
         </span>
       </div>
 

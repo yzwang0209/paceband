@@ -14,4 +14,15 @@ describe('示例 FIT 解析', () => {
     expect(d.durationMin).toBeGreaterThan(30)
     expect(d.avgHr).toBeGreaterThan(100)
   })
+
+  it('空文件与垃圾字节返回错误而不是抛异常', async () => {
+    const empty = await parseFit(new ArrayBuffer(0))
+    expect(empty.drafts).toHaveLength(0)
+    expect(empty.errors.length).toBeGreaterThan(0)
+
+    const junk = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]).buffer
+    const bad = await parseFit(junk)
+    expect(bad.drafts).toHaveLength(0)
+    expect(bad.errors.length).toBeGreaterThan(0)
+  })
 })

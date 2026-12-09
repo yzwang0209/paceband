@@ -98,7 +98,8 @@ export function CommandPalette({
 
     const matches = workouts
       .filter((w) => {
-        const hay = `${w.date} ${TYPE_LABEL[w.type]} ${w.type} ${w.distanceKm ?? ''} ${w.note ?? ''}`.toLowerCase()
+        const hay =
+          `${w.date} ${TYPE_LABEL[w.type]} ${w.type} ${w.distanceKm ?? ''} ${w.note ?? ''}`.toLowerCase()
         return hay.includes(q)
       })
       .slice(0, 8)
@@ -162,7 +163,14 @@ export function CommandPalette({
               </div>
             ) : (
               items.map((item, i) => {
-                const Icon = item.icon === 'workout' ? Activity : item.id === 'a-import' ? UploadCloud : item.id === 'a-settings' ? Settings2 : Info
+                const Icon =
+                  item.icon === 'workout'
+                    ? Activity
+                    : item.id === 'a-import'
+                      ? UploadCloud
+                      : item.id === 'a-settings'
+                        ? Settings2
+                        : Info
                 return (
                   <button
                     key={item.id}

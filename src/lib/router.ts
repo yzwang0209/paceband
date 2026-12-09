@@ -39,7 +39,9 @@ export function parseHash(hash: string): Route {
   if (h === 'load') return { name: 'load' }
   if (h === 'records') {
     const zone = new URLSearchParams(query ?? '').get('zone')
-    return zone === 'low' || zone === 'mid' || zone === 'high' ? { name: 'records', zone } : { name: 'records' }
+    return zone === 'low' || zone === 'mid' || zone === 'high'
+      ? { name: 'records', zone }
+      : { name: 'records' }
   }
   if (h === 'about') return { name: 'about' }
   const m = h.match(/^workout\/(.+)$/)

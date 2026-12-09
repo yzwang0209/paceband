@@ -16,7 +16,10 @@ export function Sparkline({
   const span = Math.max(max - min, 1)
   const step = width / (values.length - 1)
   const d = values
-    .map((v, i) => `${i === 0 ? 'M' : 'L'}${(i * step).toFixed(1)} ${(height - 3 - ((v - min) / span) * (height - 6)).toFixed(1)}`)
+    .map(
+      (v, i) =>
+        `${i === 0 ? 'M' : 'L'}${(i * step).toFixed(1)} ${(height - 3 - ((v - min) / span) * (height - 6)).toFixed(1)}`,
+    )
     .join('')
   return (
     <svg width={width} height={height} aria-hidden viewBox={`0 0 ${width} ${height}`}>

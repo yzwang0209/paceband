@@ -37,9 +37,7 @@ export function smoothAltitudes(samples: WorkoutSample[]): (number | null)[] {
   const raw = samples.map((s) => (s.altitude !== null && Number.isFinite(s.altitude) ? s.altitude : null))
   const out = raw.slice()
   for (let i = 1; i < raw.length - 1; i++) {
-    const vals = [raw[i - 1], raw[i], raw[i + 1]]
-      .filter((v): v is number => v !== null)
-      .sort((a, b) => a - b)
+    const vals = [raw[i - 1], raw[i], raw[i + 1]].filter((v): v is number => v !== null).sort((a, b) => a - b)
     out[i] = vals.length > 0 ? vals[Math.floor(vals.length / 2)]! : null
   }
   return out

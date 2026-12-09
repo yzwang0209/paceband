@@ -69,7 +69,9 @@ export function estimateKcal(w: Workout, athlete: Athlete): EnergyResult | null 
   if (w.distanceKm !== null && w.distanceKm > 0.2 && w.durationMin > 0) {
     const speed = (w.distanceKm * 1000) / (w.durationMin * 60)
     const grade =
-      w.elevationGainM !== null && w.distanceKm > 0 ? clamp(w.elevationGainM / (w.distanceKm * 1000), -0.35, 0.35) : 0
+      w.elevationGainM !== null && w.distanceKm > 0
+        ? clamp(w.elevationGainM / (w.distanceKm * 1000), -0.35, 0.35)
+        : 0
     const kcal = kcalFromVo2(vo2ForSpeed(speed, grade), weight, w.durationMin)
     return {
       kcal: Math.round(clamp(kcal, 0, 5000)),

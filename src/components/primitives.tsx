@@ -135,7 +135,9 @@ export function Stat({
         {value}
         {unit ? <span className="stat__unit">{unit}</span> : null}
         {delta ? (
-          <span className={`stat__delta stat__delta--${delta.dir === 'down' ? 'down' : 'up'}`}>{delta.text}</span>
+          <span className={`stat__delta stat__delta--${delta.dir === 'down' ? 'down' : 'up'}`}>
+            {delta.text}
+          </span>
         ) : null}
       </div>
       {hint ? <div className="wstat__note">{hint}</div> : null}
@@ -225,8 +227,18 @@ export function ChartEmpty({ text }: { text: string }) {
 export function LaneDeco({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 300 140" fill="none" aria-hidden preserveAspectRatio="none">
-      <path d="M2 120C60 60 120 26 190 18c40-5 70 2 108 18" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
-      <path d="M2 132C66 76 124 44 194 36c38-4 68 2 104 16" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+      <path
+        d="M2 120C60 60 120 26 190 18c40-5 70 2 108 18"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        opacity="0.7"
+      />
+      <path
+        d="M2 132C66 76 124 44 194 36c38-4 68 2 104 16"
+        stroke="currentColor"
+        strokeWidth="1"
+        opacity="0.4"
+      />
       <path d="M120 8v16M152 4v16M184 3v16M216 5v16" stroke="currentColor" strokeWidth="1" opacity="0.35" />
     </svg>
   )

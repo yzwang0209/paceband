@@ -45,7 +45,17 @@ export const MAX_ESTIMATED_SHARE = 0.5
 export const MIN_OBSERVED_DAYS = 8
 
 export function decide(input: DecisionInput): Decision {
-  const { acwr, historyDays, observedDays, recent7Load, monotony, decouplingPct, triple, qualityCount, estimatedShare } = input
+  const {
+    acwr,
+    historyDays,
+    observedDays,
+    recent7Load,
+    monotony,
+    decouplingPct,
+    triple,
+    qualityCount,
+    estimatedShare,
+  } = input
   const level = acwrLevel(acwr)
 
   if (!input.hasData) {
@@ -64,7 +74,6 @@ export function decide(input: DecisionInput): Decision {
     }
   }
 
-
   if (recent7Load <= 0.01) {
     return {
       verdict: 'insufficient',
@@ -72,7 +81,11 @@ export function decide(input: DecisionInput): Decision {
       reason: '近 7 天没有训练记录，无法判断是计划休息、缺记录还是伤病；先确认原因，再谈加量。',
       evidence: [
         { icon: 'calendar', text: `日历跨度 ${historyDays} 天，其中 ${observedDays} 天有记录`, tone: 'warn' },
-        { icon: 'activity', text: '没有近期负荷，任何 ACWR 都会趋近 0；这不是“可以加量”的证据', tone: 'warn' },
+        {
+          icon: 'activity',
+          text: '没有近期负荷，任何 ACWR 都会趋近 0；这不是“可以加量”的证据',
+          tone: 'warn',
+        },
       ],
       action: '如果是计划休息，保持；如果只是缺记录，先补最近 7 天的训练，再让工具判断。',
       level: 'unknown',
@@ -203,7 +216,9 @@ export function decide(input: DecisionInput): Decision {
   const extras: string[] = []
   if (monotony !== null && monotony > 2) extras.push('本周插入 1 天完全休息')
   if (decouplingPct !== null && decouplingPct > 5) {
-    extras.push(input.decouplingIsLong ? '长距离配速下调 5–10 秒/公里' : '后半程掉速明显，下一次长距离先控制前段配速')
+    extras.push(
+      input.decouplingIsLong ? '长距离配速下调 5–10 秒/公里' : '后半程掉速明显，下一次长距离先控制前段配速',
+    )
   }
   if (midShare !== null && midShare > 85 && qualityCount === 0) {
     extras.push('加入一次 20 分钟节奏跑（不加总量）')

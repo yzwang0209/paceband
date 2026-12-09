@@ -79,7 +79,10 @@ interface SampleOptions {
   seed: number
 }
 
-function buildSamples({ athlete, type, segments, seed }: SampleOptions): { samples: WorkoutSample[]; distanceKm: number } {
+function buildSamples({ athlete, type, segments, seed }: SampleOptions): {
+  samples: WorkoutSample[]
+  distanceKm: number
+} {
   const rand = mulberry32(seed)
   const hrr = athlete.hrMax - athlete.hrRest
   const totalMin = segments.reduce((s, x) => s + x.min, 0)
@@ -150,7 +153,12 @@ export function createDemoWorkouts(asOf: string = todayKey(), athlete: Athlete):
     const sessions: SessionPlan[] = [
       { offset: 1, type: 'easy', minutes: plan.easy1, source: 'fit' },
       { offset: 3, type: w % 2 === 0 ? 'tempo' : 'interval', minutes: plan.quality, source: 'fit' },
-      { offset: 5, type: 'easy', minutes: plan.easy2, source: w === 2 || w === 7 ? 'csv' : w === 8 ? 'gpx' : 'manual' },
+      {
+        offset: 5,
+        type: 'easy',
+        minutes: plan.easy2,
+        source: w === 2 || w === 7 ? 'csv' : w === 8 ? 'gpx' : 'manual',
+      },
       { offset: 6, type: 'long', minutes: plan.long, source: 'fit' },
     ]
 
@@ -166,7 +174,8 @@ export function createDemoWorkouts(asOf: string = todayKey(), athlete: Athlete):
         seed: 1000 + w * 10 + idx,
       })
       const hrValues = noHr ? [] : samples.filter((x) => x.hr !== null).map((x) => x.hr as number)
-      const avgHr = hrValues.length > 0 ? Math.round(hrValues.reduce((a, b) => a + b, 0) / hrValues.length) : null
+      const avgHr =
+        hrValues.length > 0 ? Math.round(hrValues.reduce((a, b) => a + b, 0) / hrValues.length) : null
       const maxHr = hrValues.length > 0 ? Math.max(...hrValues) + 2 : null
 
       out.push({

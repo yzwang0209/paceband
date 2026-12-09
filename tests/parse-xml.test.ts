@@ -78,8 +78,38 @@ describe('GPX / TCX 解析器边界', () => {
   })
 
   it('TCX 缺少 Lap 时返回明确错误', () => {
-    const res = parseTcx('<?xml version="1.0"?><TrainingCenterDatabase><Activities><Activity Sport="Running"><Id>2026-12-07T10:00:00Z</Id></Activity></Activities></TrainingCenterDatabase>')
+    const res = parseTcx(
+      '<?xml version="1.0"?><TrainingCenterDatabase><Activities><Activity Sport="Running"><Id>2026-12-07T10:00:00Z</Id></Activity></Activities></TrainingCenterDatabase>',
+    )
     expect(res.drafts).toHaveLength(0)
     expect(res.errors[0]).toContain('Lap')
+  })
+
+  it('Garmin 风格命名空间的心率与速度扩展能读取', () => {
+    const gpx = `<?xml version="1.0"?><gpx xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1"><trk><trkseg>
+      <trkpt lat="26.0000" lon="119.0000"><time>2026-12-07T10:00:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>142</gpxtpx:hr><gpxtpx:speed>3.1</gpxtpx:speed></gpxtpx:TrackPointExtension></extensions></trkpt>
+      <trkpt lat="26.0010" lon="119.0000"><time>2026-12-07T10:05:00Z</time><extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>148</gpxtpx:hr><gpxtpx:speed>3.2</gpxtpx:speed></gpxtpx:TrackPointExtension></extensions></trkpt>
+    </trkseg></trk></gpx>`
+    const res = parseGpx(gpx)
+    expect(res.errors).toHaveLength(0)
+    const d = res.drafts[0]!
+    expect(d.samples!.some((sample) => sample.hr === 142)).toBe(true)
+    expect(d.warnings.some((w) => w.includes('无心率'))).toBe(false)
+    expect(d.warnings.some((w) => w.includes('无速度扩展'))).toBe(false)
+    expect(d.warnings.some((w) => w.includes('按坐标估算'))).toBe(true)
+  })
+
+  it('没有 Lap@StartTime 的 TCX 仍能用首个轨迹点定位日期', () => {
+    const tcx = `<?xml version="1.0"?><TrainingCenterDatabase><Activities><Activity Sport="Running">
+      <Lap><TotalTimeSeconds>600</TotalTimeSeconds><Track>
+        <Trackpoint><Time>2026-12-07T10:00:00Z</Time><Position><LatitudeDegrees>26.0000</LatitudeDegrees><LongitudeDegrees>119.0000</LongitudeDegrees></Position></Trackpoint>
+        <Trackpoint><Time>2026-12-07T10:10:00Z</Time><Position><LatitudeDegrees>26.0020</LatitudeDegrees><LongitudeDegrees>119.0000</LongitudeDegrees></Position></Trackpoint>
+      </Track></Lap></Activity></Activities></TrainingCenterDatabase>`
+    const res = parseTcx(tcx)
+    expect(res.errors).toHaveLength(0)
+    const d = res.drafts[0]!
+    expect(d.date).toBe('2026-12-07')
+    expect(d.distanceKm).toBeGreaterThan(0.1)
+    expect(d.warnings.some((w) => w.includes('无设备距离'))).toBe(true)
   })
 })

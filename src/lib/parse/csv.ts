@@ -21,15 +21,47 @@ export interface CsvParseResult {
 type Field = 'date' | 'type' | 'duration' | 'distance' | 'avgHr' | 'maxHr' | 'name' | 'rpe' | 'elevation'
 
 const ALIASES: Record<Field, string[]> = {
-  date: ['date', 'activitydate', 'starttime', 'startdatetime', 'startdate', '日期', '开始时间', '起跑时间', '运动日期', '时间'],
+  date: [
+    'date',
+    'activitydate',
+    'starttime',
+    'startdatetime',
+    'startdate',
+    '日期',
+    '开始时间',
+    '起跑时间',
+    '运动日期',
+    '时间',
+  ],
   type: ['type', 'activitytype', 'sporttype', '运动类型', '类型', '活动类型', '运动'],
-  duration: ['elapsedtime', 'movingtime', 'duration', 'totaltime', 'time', '时长', '用时', '运动时长', '总时长', '训练时长'],
+  duration: [
+    'elapsedtime',
+    'movingtime',
+    'duration',
+    'totaltime',
+    'time',
+    '时长',
+    '用时',
+    '运动时长',
+    '总时长',
+    '训练时长',
+  ],
   distance: ['distance', 'totaldistance', '距离', '里程', '总距离'],
   avgHr: ['averageheartrate', 'avghr', 'avgheartrate', 'averagehr', '平均心率', '心率', '平均心率bpm'],
   maxHr: ['maxheartrate', 'maxhr', 'maximumheartrate', '最大心率'],
   name: ['name', 'title', 'activityname', '名称', '标题'],
   rpe: ['rpe', 'sessionrpe', 'perceivedexertion', 'exertion', '自觉强度', '主观强度', '用力程度', 'rpe评分'],
-  elevation: ['elevationgain', 'totalascent', 'ascent', 'elevation', '爬升', '累计爬升', '爬升高度', '总爬升', '海拔上升'],
+  elevation: [
+    'elevationgain',
+    'totalascent',
+    'ascent',
+    'elevation',
+    '爬升',
+    '累计爬升',
+    '爬升高度',
+    '总爬升',
+    '海拔上升',
+  ],
 }
 
 const clean = (s: string): string =>
@@ -79,8 +111,18 @@ export function splitCsvLine(line: string, delim: string): string[] {
 }
 
 const MONTHS: Record<string, number> = {
-  jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6,
-  jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12,
 }
 
 /** 解析日期，返回本地日历日与（若有）ISO 起跑时间 */
@@ -92,7 +134,14 @@ export function parseDateCell(raw: string): { day: string; startAt: string | nul
   const ymd = s.match(/^(\d{4})[-/年](\d{1,2})[-/月](\d{1,2})日?(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/)
   if (ymd) {
     const [, y, m, d, hh, mm, ss] = ymd
-    const date = new Date(Number(y), Number(m) - 1, Number(d), Number(hh ?? 0), Number(mm ?? 0), Number(ss ?? 0))
+    const date = new Date(
+      Number(y),
+      Number(m) - 1,
+      Number(d),
+      Number(hh ?? 0),
+      Number(mm ?? 0),
+      Number(ss ?? 0),
+    )
     if (!Number.isNaN(date.getTime())) {
       return { day: dayKey(date), startAt: hh !== undefined ? date.toISOString() : null }
     }
@@ -113,7 +162,9 @@ export function parseDateCell(raw: string): { day: string; startAt: string | nul
   }
 
   // Nov 17, 2026, 7:12:33 AM
-  const mon = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i)
+  const mon = s.match(
+    /^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),?\s+(\d{4})(?:,?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?/i,
+  )
   if (mon) {
     const m = MONTHS[mon[1]!.toLowerCase()]
     if (m) {
@@ -121,7 +172,14 @@ export function parseDateCell(raw: string): { day: string; startAt: string | nul
       const ampm = mon[7]?.toUpperCase()
       if (ampm === 'PM' && hour < 12) hour += 12
       if (ampm === 'AM' && hour === 12) hour = 0
-      const date = new Date(Number(mon[3]), m - 1, Number(mon[2]), hour, Number(mon[5] ?? 0), Number(mon[6] ?? 0))
+      const date = new Date(
+        Number(mon[3]),
+        m - 1,
+        Number(mon[2]),
+        hour,
+        Number(mon[5] ?? 0),
+        Number(mon[6] ?? 0),
+      )
       if (!Number.isNaN(date.getTime())) {
         return { day: dayKey(date), startAt: mon[4] !== undefined ? date.toISOString() : null }
       }
@@ -149,7 +207,9 @@ export function parseDurationMin(raw: string, header = ''): number | null {
     return seconds / 60
   }
 
-  const cn = s.match(/(?:(\d+(?:\.\d+)?)\s*(?:h|小时|時))?\s*(?:(\d+(?:\.\d+)?)\s*(?:m|min|分钟|分))?\s*(?:(\d+(?:\.\d+)?)\s*(?:s|sec|秒))?/)
+  const cn = s.match(
+    /(?:(\d+(?:\.\d+)?)\s*(?:h|小时|時))?\s*(?:(\d+(?:\.\d+)?)\s*(?:m|min|分钟|分))?\s*(?:(\d+(?:\.\d+)?)\s*(?:s|sec|秒))?/,
+  )
   if (cn && (cn[1] || cn[2] || cn[3])) {
     const h = Number(cn[1] ?? 0)
     const m = Number(cn[2] ?? 0)
@@ -206,11 +266,23 @@ function parseMeters(raw: string): number | null {
 function mapHeaders(headers: string[]): Partial<Record<Field, number>> {
   const map: Partial<Record<Field, number>> = {}
   const normalized = headers.map(clean)
-  const order: Field[] = ['date', 'duration', 'distance', 'avgHr', 'maxHr', 'rpe', 'elevation', 'type', 'name']
+  const order: Field[] = [
+    'date',
+    'duration',
+    'distance',
+    'avgHr',
+    'maxHr',
+    'rpe',
+    'elevation',
+    'type',
+    'name',
+  ]
   for (const field of order) {
     const idx = normalized.findIndex((h, i) => {
       if (Object.values(map).includes(i)) return false
-      return ALIASES[field].includes(h) || ALIASES[field].some((a) => h.startsWith(a) && h.length <= a.length + 12)
+      return (
+        ALIASES[field].includes(h) || ALIASES[field].some((a) => h.startsWith(a) && h.length <= a.length + 12)
+      )
     })
     if (idx >= 0) map[field] = idx
   }
@@ -221,7 +293,10 @@ export function parseCsv(text: string): CsvParseResult {
   const drafts: WorkoutDraft[] = []
   const errors: string[] = []
   const warnings: string[] = []
-  const lines = text.replace(/\r\n?/g, '\n').split('\n').filter((l) => l.trim().length > 0)
+  const lines = text
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .filter((l) => l.trim().length > 0)
   if (lines.length < 2) {
     return { drafts, errors: ['CSV 至少需要表头 + 1 行数据'], warnings }
   }
@@ -269,7 +344,8 @@ export function parseCsv(text: string): CsvParseResult {
     const name = map.name !== undefined ? (cells[map.name] ?? '').trim() || null : null
 
     const warn: string[] = []
-    if (avgHr === null) warn.push(rpe === null ? '无心率且无 RPE，负荷将按配速估算' : '无心率，负荷按 RPE 估算')
+    if (avgHr === null)
+      warn.push(rpe === null ? '无心率且无 RPE，负荷将按配速估算' : '无心率，负荷按 RPE 估算')
     if (distanceKm === null) warn.push('无距离，只能统计时长')
 
     drafts.push({

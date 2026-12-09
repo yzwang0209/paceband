@@ -1,5 +1,13 @@
 /** 首次进入 / 清空后的空态：导入引导（决策树）+ 示例入口 + 处理流程 */
-import { ArrowRight, Download, FolderOpen, HeartPulse, ShieldCheck, Sparkles, UploadCloud } from 'lucide-react'
+import {
+  ArrowRight,
+  Download,
+  FolderOpen,
+  HeartPulse,
+  ShieldCheck,
+  Sparkles,
+  UploadCloud,
+} from 'lucide-react'
 import { useUI } from '../lib/ui'
 import { useStore } from '../lib/store'
 import { Chip, TrackArt } from './primitives'

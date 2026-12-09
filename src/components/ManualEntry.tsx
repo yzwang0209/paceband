@@ -90,9 +90,10 @@ export function ManualFields({
         e.preventDefault()
         if (!workout) return
         const res = addWorkouts([workout])
-        const msg = res.added > 0
-          ? `已添加 1 条记录${res.replacedDemo > 0 ? `，并移除 ${res.replacedDemo} 条示例数据` : ''}`
-          : '这条记录与已有数据重复，已跳过'
+        const msg =
+          res.added > 0
+            ? `已添加 1 条记录${res.replacedDemo > 0 ? `，并移除 ${res.replacedDemo} 条示例数据` : ''}`
+            : '这条记录与已有数据重复，已跳过'
         toast(msg, res.added > 0 ? 'success' : 'warn')
         onSaved()
       }}
@@ -124,7 +125,12 @@ export function ManualFields({
           <label className="field__label" htmlFor="m-type">
             类型
           </label>
-          <select id="m-type" className="field__select" value={type} onChange={(e) => setType(e.target.value as WorkoutType)}>
+          <select
+            id="m-type"
+            className="field__select"
+            value={type}
+            onChange={(e) => setType(e.target.value as WorkoutType)}
+          >
             {TYPES.map((t) => (
               <option key={t} value={t}>
                 {TYPE_LABEL[t]}

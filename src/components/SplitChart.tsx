@@ -113,7 +113,12 @@ export function SplitChart({
 
   return (
     <div className="chart" ref={ref}>
-      <svg viewBox={`0 0 ${w} ${height}`} height={height} role="img" aria-label="每公里配速与心率，上下分面板">
+      <svg
+        viewBox={`0 0 ${w} ${height}`}
+        height={height}
+        role="img"
+        aria-label="每公里配速与心率，上下分面板"
+      >
         <defs>
           <linearGradient id="paceArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="var(--cyan)" stopOpacity="0.2" />
@@ -127,15 +132,35 @@ export function SplitChart({
 
         {/* 面板标签 */}
         <g fontFamily="var(--font-mono)" fontSize="12" letterSpacing="0.1em">
-          <text x={PAD.l} y={PAD.t - 5} fill="var(--muted-2)">PACE / 配速</text>
-          {stats.hasHr ? <text x={PAD.l} y={hrTop - 5} fill="var(--muted-2)">HR / 心率</text> : null}
+          <text x={PAD.l} y={PAD.t - 5} fill="var(--muted-2)">
+            PACE / 配速
+          </text>
+          {stats.hasHr ? (
+            <text x={PAD.l} y={hrTop - 5} fill="var(--muted-2)">
+              HR / 心率
+            </text>
+          ) : null}
         </g>
 
         {/* 配速面板 */}
         {paceTicks.map((p) => (
           <g key={`p${p}`}>
-            <line x1={PAD.l} x2={w - PAD.r} y1={yPace(p)} y2={yPace(p)} stroke="var(--line)" strokeDasharray="1 4" />
-            <text x={PAD.l - 7} y={yPace(p) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
+            <line
+              x1={PAD.l}
+              x2={w - PAD.r}
+              y1={yPace(p)}
+              y2={yPace(p)}
+              stroke="var(--line)"
+              strokeDasharray="1 4"
+            />
+            <text
+              x={PAD.l - 7}
+              y={yPace(p) + 3.5}
+              textAnchor="end"
+              fill="var(--muted-2)"
+              fontSize="12"
+              fontFamily="var(--font-mono)"
+            >
               {fmtPace(p)}
             </text>
           </g>
@@ -152,8 +177,22 @@ export function SplitChart({
           <>
             {hrTicks.map((h) => (
               <g key={`h${h}`}>
-                <line x1={PAD.l} x2={w - PAD.r} y1={yHr(h)} y2={yHr(h)} stroke="var(--line)" strokeDasharray="1 4" />
-                <text x={w - PAD.r + 7} y={yHr(h) + 3.5} fill="var(--orange)" opacity="0.75" fontSize="12" fontFamily="var(--font-mono)">
+                <line
+                  x1={PAD.l}
+                  x2={w - PAD.r}
+                  y1={yHr(h)}
+                  y2={yHr(h)}
+                  stroke="var(--line)"
+                  strokeDasharray="1 4"
+                />
+                <text
+                  x={w - PAD.r + 7}
+                  y={yHr(h) + 3.5}
+                  fill="var(--orange)"
+                  opacity="0.75"
+                  fontSize="12"
+                  fontFamily="var(--font-mono)"
+                >
                   {Math.round(h)}
                 </text>
               </g>
@@ -174,7 +213,14 @@ export function SplitChart({
           strokeDasharray="3 5"
           opacity="0.26"
         />
-        <text x={x(halfKm) - 5} y={PAD.t + 9} textAnchor="end" fill="var(--muted)" fontSize="12" fontFamily="var(--font-mono)">
+        <text
+          x={x(halfKm) - 5}
+          y={PAD.t + 9}
+          textAnchor="end"
+          fill="var(--muted)"
+          fontSize="12"
+          fontFamily="var(--font-mono)"
+        >
           半程
         </text>
 
@@ -182,15 +228,36 @@ export function SplitChart({
         <line x1={PAD.l} x2={w - PAD.r} y1={PAD.t + innerH} y2={PAD.t + innerH} stroke="var(--line-strong)" />
         {kmTicks.map((km) => (
           <g key={km}>
-            <line x1={x(km)} x2={x(km)} y1={PAD.t + innerH} y2={PAD.t + innerH + 4} stroke="var(--line-strong)" />
-            <text x={x(km)} y={PAD.t + innerH + 16} textAnchor="middle" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
+            <line
+              x1={x(km)}
+              x2={x(km)}
+              y1={PAD.t + innerH}
+              y2={PAD.t + innerH + 4}
+              stroke="var(--line-strong)"
+            />
+            <text
+              x={x(km)}
+              y={PAD.t + innerH + 16}
+              textAnchor="middle"
+              fill="var(--muted-2)"
+              fontSize="12"
+              fontFamily="var(--font-mono)"
+            >
               {km}
             </text>
           </g>
         ))}
 
         {hover !== null && hovered ? (
-          <line x1={x(hovered.mid)} x2={x(hovered.mid)} y1={PAD.t} y2={PAD.t + innerH} stroke="var(--ink)" strokeWidth="1" opacity="0.28" />
+          <line
+            x1={x(hovered.mid)}
+            x2={x(hovered.mid)}
+            y1={PAD.t}
+            y2={PAD.t + innerH}
+            stroke="var(--ink)"
+            strokeWidth="1"
+            opacity="0.28"
+          />
         ) : null}
 
         <rect

@@ -74,7 +74,8 @@ export function RecordsPage({
         if (diff > days) return false
       }
       if (q) {
-        const hay = `${w.date} ${TYPE_LABEL[w.type]} ${w.type} ${w.distanceKm ?? ''} ${w.note ?? ''}`.toLowerCase()
+        const hay =
+          `${w.date} ${TYPE_LABEL[w.type]} ${w.type} ${w.distanceKm ?? ''} ${w.note ?? ''}`.toLowerCase()
         if (!hay.includes(q)) return false
       }
       return true
@@ -89,7 +90,19 @@ export function RecordsPage({
 
   const exportRecords = () => {
     const rows: (string | number | null)[][] = [
-      ['date', 'type', 'distance_km', 'duration_min', 'avg_pace', 'avg_hr', 'max_hr', 'load', 'source', 'basis', 'note'],
+      [
+        'date',
+        'type',
+        'distance_km',
+        'duration_min',
+        'avg_pace',
+        'avg_hr',
+        'max_hr',
+        'load',
+        'source',
+        'basis',
+        'note',
+      ],
     ]
     for (const a of filtered) {
       const w = a.workout
@@ -157,7 +170,12 @@ export function RecordsPage({
               aria-label="搜索记录"
             />
           </div>
-          <select className="select" value={type} onChange={(e) => setType(e.target.value as typeof type)} aria-label="按类型筛选">
+          <select
+            className="select"
+            value={type}
+            onChange={(e) => setType(e.target.value as typeof type)}
+            aria-label="按类型筛选"
+          >
             <option value="all">全部类型</option>
             {TYPES.map((t) => (
               <option key={t} value={t}>
@@ -165,12 +183,22 @@ export function RecordsPage({
               </option>
             ))}
           </select>
-          <select className="select" value={range} onChange={(e) => setRange(e.target.value as typeof range)} aria-label="按时间范围筛选">
+          <select
+            className="select"
+            value={range}
+            onChange={(e) => setRange(e.target.value as typeof range)}
+            aria-label="按时间范围筛选"
+          >
             <option value="all">全部时间</option>
             <option value="30">最近 30 天</option>
             <option value="90">最近 90 天</option>
           </select>
-          <select className="select" value={hr} onChange={(e) => setHr(e.target.value as typeof hr)} aria-label="按心率筛选">
+          <select
+            className="select"
+            value={hr}
+            onChange={(e) => setHr(e.target.value as typeof hr)}
+            aria-label="按心率筛选"
+          >
             <option value="all">心率：全部</option>
             <option value="hr">仅含心率</option>
             <option value="nohr">仅无心率</option>
@@ -225,7 +253,12 @@ export function RecordsPage({
             const w = a.workout
             const pace = w.distanceKm && w.distanceKm > 0.2 ? (w.durationMin * 60) / w.distanceKm : null
             return (
-              <div className="record-card" key={w.id} onClick={() => navigate({ name: 'workout', id: w.id })} role="button" tabIndex={0}
+              <div
+                className="record-card"
+                key={w.id}
+                onClick={() => navigate({ name: 'workout', id: w.id })}
+                role="button"
+                tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') navigate({ name: 'workout', id: w.id })
                 }}
@@ -245,7 +278,9 @@ export function RecordsPage({
                   <span>{fmtKm(w.distanceKm)} km</span>
                   <span>{fmtDuration(w.durationMin)}</span>
                   <span>{fmtPace(pace)}</span>
-                  <span>{w.hasHr ? `${fmtHr(w.avgHr)} bpm` : w.rpe !== null ? `RPE ${w.rpe}` : '无心率'}</span>
+                  <span>
+                    {w.hasHr ? `${fmtHr(w.avgHr)} bpm` : w.rpe !== null ? `RPE ${w.rpe}` : '无心率'}
+                  </span>
                 </div>
               </div>
             )
@@ -314,7 +349,12 @@ export function RecordsPage({
                   <div className="modal__sub">不可撤销；删除后 ACWR、强度分布与决策都会重算。</div>
                 </div>
                 <span className="spacer" />
-                <button type="button" className="icon-btn" onClick={() => setConfirm(false)} aria-label="关闭">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setConfirm(false)}
+                  aria-label="关闭"
+                >
                   <X aria-hidden />
                 </button>
               </div>
@@ -329,7 +369,11 @@ export function RecordsPage({
                       </li>
                     )
                   })}
-                  {selectedIds.length > 12 ? <li className="mono" style={{ fontSize: 12 }}>…等 {selectedIds.length} 条</li> : null}
+                  {selectedIds.length > 12 ? (
+                    <li className="mono" style={{ fontSize: 12 }}>
+                      …等 {selectedIds.length} 条
+                    </li>
+                  ) : null}
                 </ul>
               </div>
               <div className="modal__foot">

@@ -51,7 +51,13 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <aside className="drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <aside
+        className="drawer"
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+      >
         <div className="drawer__head">
           <Settings2 width={17} height={17} aria-hidden />
           <div>
@@ -101,7 +107,11 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           <div className="field">
             <label className="field__label" htmlFor="hrMax">
               最大心率 <span>bpm</span>
-              {form.hrMaxSource === 'estimated' ? <Chip>按年龄估算</Chip> : <Chip tone="cyan">手动 / 实测</Chip>}
+              {form.hrMaxSource === 'estimated' ? (
+                <Chip>按年龄估算</Chip>
+              ) : (
+                <Chip tone="cyan">手动 / 实测</Chip>
+              )}
             </label>
             <div className="row" style={{ gap: 8 }}>
               <input
@@ -180,8 +190,8 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           <div className="pi-note" style={{ marginTop: 4 }}>
             <HeartPulse aria-hidden />
             <span>
-              区间按储备心率法：Z1 50–60%、Z2 60–70%、Z3 70–80%、Z4 80–90%、Z5 90–100%；
-              当前区间为 <strong>{Math.round(form.hrRest + (form.hrMax - form.hrRest) * 0.6)}</strong> bpm 起进入 Z2。
+              区间按储备心率法：Z1 50–60%、Z2 60–70%、Z3 70–80%、Z4 80–90%、Z5 90–100%； 当前区间为{' '}
+              <strong>{Math.round(form.hrRest + (form.hrMax - form.hrRest) * 0.6)}</strong> bpm 起进入 Z2。
             </span>
           </div>
 

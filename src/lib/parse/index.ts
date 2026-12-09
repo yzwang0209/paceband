@@ -69,7 +69,10 @@ export async function parseFiles(files: File[]): Promise<ImportOutcome> {
         drafts.push(...res.drafts)
         for (const e of res.errors) failures.push({ file: file.name, message: e })
       } catch (err) {
-        failures.push({ file: file.name, message: `GPX 读取失败：${err instanceof Error ? err.message : String(err)}` })
+        failures.push({
+          file: file.name,
+          message: `GPX 读取失败：${err instanceof Error ? err.message : String(err)}`,
+        })
       }
     } else if (ext === 'tcx') {
       try {
@@ -78,7 +81,10 @@ export async function parseFiles(files: File[]): Promise<ImportOutcome> {
         drafts.push(...res.drafts)
         for (const e of res.errors) failures.push({ file: file.name, message: e })
       } catch (err) {
-        failures.push({ file: file.name, message: `TCX 读取失败：${err instanceof Error ? err.message : String(err)}` })
+        failures.push({
+          file: file.name,
+          message: `TCX 读取失败：${err instanceof Error ? err.message : String(err)}`,
+        })
       }
     } else {
       failures.push({ file: file.name, message: explainUnsupported(ext) })
@@ -126,7 +132,10 @@ export async function parseFiles(files: File[]): Promise<ImportOutcome> {
         for (const e of res.errors) failures.push({ file: job.file.name, message: e })
       }
     } catch (err) {
-      failures.push({ file: '解析线程', message: `无法启动解析线程：${err instanceof Error ? err.message : String(err)}` })
+      failures.push({
+        file: '解析线程',
+        message: `无法启动解析线程：${err instanceof Error ? err.message : String(err)}`,
+      })
     } finally {
       worker?.terminate()
     }

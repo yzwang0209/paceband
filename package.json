@@ -1,7 +1,7 @@
 {
   "name": "paceband",
   "private": true,
-  "version": "1.2.3",
+  "version": "1.2.4",
   "type": "module",
   "description": "配速带 PaceBand — 跑步训练负荷分析：把心率、时长与强度合成为可比较的训练负荷，回答「本周该不该加量」。",
   "license": "MIT",

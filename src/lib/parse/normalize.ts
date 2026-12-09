@@ -63,10 +63,19 @@ export function sanitizeSamples(raw: WorkoutSample[] | null, warnings: string[])
     .map((s) => ({
       t: s.t,
       hr: s.hr !== null && Number.isFinite(s.hr) && s.hr >= 20 && s.hr <= 250 ? Math.round(s.hr) : null,
-      speed: s.speed !== null && Number.isFinite(s.speed) && s.speed >= 0 && s.speed <= 12.5 ? Math.round(s.speed * 1000) / 1000 : null,
-      cadence: s.cadence !== null && Number.isFinite(s.cadence) && s.cadence >= 0 && s.cadence <= 260 ? Math.round(s.cadence) : null,
+      speed:
+        s.speed !== null && Number.isFinite(s.speed) && s.speed >= 0 && s.speed <= 12.5
+          ? Math.round(s.speed * 1000) / 1000
+          : null,
+      cadence:
+        s.cadence !== null && Number.isFinite(s.cadence) && s.cadence >= 0 && s.cadence <= 260
+          ? Math.round(s.cadence)
+          : null,
       altitude:
-        s.altitude !== null && Number.isFinite(s.altitude) && s.altitude >= LIMITS.altitude[0] && s.altitude <= LIMITS.altitude[1]
+        s.altitude !== null &&
+        Number.isFinite(s.altitude) &&
+        s.altitude >= LIMITS.altitude[0] &&
+        s.altitude <= LIMITS.altitude[1]
           ? Math.round(s.altitude * 10) / 10
           : null,
     }))
@@ -123,11 +132,7 @@ export function finalizeDraft(
   const avgHr = draft.avgHr ?? fromSamples.avg
   const maxHr = draft.maxHr ?? fromSamples.max
   const durationMin =
-    draft.durationMin > 0
-      ? draft.durationMin
-      : samples
-        ? samples[samples.length - 1]!.t / 60
-        : 0
+    draft.durationMin > 0 ? draft.durationMin : samples ? samples[samples.length - 1]!.t / 60 : 0
 
   const distanceKm =
     draft.distanceKm !== null && Number.isFinite(draft.distanceKm) && draft.distanceKm > 0

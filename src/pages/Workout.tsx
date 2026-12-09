@@ -66,13 +66,26 @@ export function WorkoutPage({
   const pace = w.distanceKm && w.distanceKm > 0.2 ? (w.durationMin * 60) / w.distanceKm : null
   const zoneTotal = a.zones ? a.zones.z1 + a.zones.z2 + a.zones.z3 + a.zones.z4 + a.zones.z5 : 0
   const confText =
-    a.loadConfidence === 'high' ? '高' : a.loadConfidence === 'medium' ? '中' : a.loadConfidence === 'low' ? '低' : '—'
+    a.loadConfidence === 'high'
+      ? '高'
+      : a.loadConfidence === 'medium'
+        ? '中'
+        : a.loadConfidence === 'low'
+          ? '低'
+          : '—'
   const hasGap =
-    a.gap !== null && (splits?.splits.some((s) => s.gapPace !== null && s.pace !== null && Math.abs(s.gapPace - s.pace) > 1) ?? false)
+    a.gap !== null &&
+    (splits?.splits.some((s) => s.gapPace !== null && s.pace !== null && Math.abs(s.gapPace - s.pace) > 1) ??
+      false)
 
   return (
     <div className="page">
-      <button type="button" className="btn btn--quiet btn--sm" onClick={() => navigate({ name: 'records' })} style={{ marginBottom: 12 }}>
+      <button
+        type="button"
+        className="btn btn--quiet btn--sm"
+        onClick={() => navigate({ name: 'records' })}
+        style={{ marginBottom: 12 }}
+      >
         <ArrowLeft aria-hidden />
         记录
       </button>
@@ -84,7 +97,9 @@ export function WorkoutPage({
           </div>
           <h1>
             <TypeLabel type={w.type} />
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--muted)', fontWeight: 400 }}>
+            <span
+              style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--muted)', fontWeight: 400 }}
+            >
               {w.title ?? ''}
             </span>
           </h1>
@@ -98,7 +113,9 @@ export function WorkoutPage({
               <Chip tone="warn">无心率 · 配速估算</Chip>
             )}
             {a.loadConfidence !== 'none' ? (
-              <Chip tone={a.loadConfidence === 'high' ? 'good' : a.loadConfidence === 'medium' ? 'cyan' : 'warn'}>
+              <Chip
+                tone={a.loadConfidence === 'high' ? 'good' : a.loadConfidence === 'medium' ? 'cyan' : 'warn'}
+              >
                 负荷置信 {confText}
               </Chip>
             ) : null}
@@ -158,7 +175,10 @@ export function WorkoutPage({
           </div>
           <div className="wstat__value">{fmtPace(pace)}</div>
           <div className="wstat__note">
-            {a.gap?.gapPace !== null && a.gap?.gapPace !== undefined && pace !== null && Math.abs(a.gap.gapPace - pace) > 1
+            {a.gap?.gapPace !== null &&
+            a.gap?.gapPace !== undefined &&
+            pace !== null &&
+            Math.abs(a.gap.gapPace - pace) > 1
               ? `GAP ${fmtPace(a.gap.gapPace)}`
               : '每公里'}
           </div>
@@ -243,7 +263,13 @@ export function WorkoutPage({
               <span className="card__sub">{splits ? `${splits.splits.length} 段` : '无'}</span>
             </div>
             {splits ? (
-              <div className="table-wrap split-table" style={{ maxHeight: 380, overflow: 'auto' }} tabIndex={0} role="region" aria-label="每公里分段表">
+              <div
+                className="table-wrap split-table"
+                style={{ maxHeight: 380, overflow: 'auto' }}
+                tabIndex={0}
+                role="region"
+                aria-label="每公里分段表"
+              >
                 <table className="table">
                   <thead>
                     <tr>
@@ -267,7 +293,9 @@ export function WorkoutPage({
                           <td className="num">{fmtDuration(s.durationSec / 60)}</td>
                           <td className="num">{fmtPace(s.pace)}</td>
                           {hasGap ? <td className="num">{fmtPace(s.gapPace)}</td> : null}
-                          {w.hasHr ? <td className="num">{s.avgHr === null ? '—' : Math.round(s.avgHr)}</td> : null}
+                          {w.hasHr ? (
+                            <td className="num">{s.avgHr === null ? '—' : Math.round(s.avgHr)}</td>
+                          ) : null}
                           <td className="num">{s.avgCadence === null ? '—' : Math.round(s.avgCadence)}</td>
                           <td>
                             <div className={`split-bar ${slow ? 'split-bar--slow' : ''}`}>
@@ -305,7 +333,9 @@ export function WorkoutPage({
                   >
                     {deco.decouplingPct.toFixed(1)}%
                   </span>
-                  <Chip tone={deco.decouplingPct > 5 ? 'warn' : 'good'}>{decouplingLabel(deco.decouplingPct)}</Chip>
+                  <Chip tone={deco.decouplingPct > 5 ? 'warn' : 'good'}>
+                    {decouplingLabel(deco.decouplingPct)}
+                  </Chip>
                 </div>
                 <div className="decouple-grid" style={{ marginTop: 14 }}>
                   <div className="decouple-cell">
@@ -330,7 +360,8 @@ export function WorkoutPage({
                 </div>
                 <p style={{ fontSize: 12.5, color: 'var(--muted)', lineHeight: 1.7 }}>
                   {deco.gradeAdjusted ? '已用 GAP 速度抵消坡度影响；' : ''}
-                  后半程心率{deco.hrDriftPct >= 0 ? '升高' : '降低'} {Math.abs(deco.hrDriftPct).toFixed(1)}%，配速
+                  后半程心率{deco.hrDriftPct >= 0 ? '升高' : '降低'} {Math.abs(deco.hrDriftPct).toFixed(1)}
+                  %，配速
                   {deco.speedChangePct <= 0 ? '下降' : '提升'} {Math.abs(deco.speedChangePct).toFixed(1)}%，
                   {deco.decouplingPct > 5
                     ? '属于效率下降的典型表现：可能有氧耐力不足、起步偏快或补水不足。'
@@ -358,9 +389,15 @@ export function WorkoutPage({
               </h2>
               <span className="card__sub">{zoneTotal > 0 ? `${Math.round(zoneTotal)} 分钟` : '无'}</span>
             </div>
-            {a.zones ? <ZoneRows zones={a.zones} /> : <div className="chart-empty">无心率，无法划分区间。</div>}
+            {a.zones ? (
+              <ZoneRows zones={a.zones} />
+            ) : (
+              <div className="chart-empty">无心率，无法划分区间。</div>
+            )}
             <div className="card__foot">
-              <span>{a.loadBasis === 'pace' || a.loadBasis === 'rpe' ? '估算区间' : '按采样积分'} · %HRR</span>
+              <span>
+                {a.loadBasis === 'pace' || a.loadBasis === 'rpe' ? '估算区间' : '按采样积分'} · %HRR
+              </span>
               <span className="spacer" />
               <span className="mono">{MODEL_LABEL[analysis.model]}</span>
             </div>
@@ -373,7 +410,12 @@ export function WorkoutPage({
           <CalendarDays width={13} height={13} aria-hidden />
           <span className="muted">导入于 {new Date(w.importedAt).toLocaleString('zh-CN')}</span>
           <span className="footer__dot" />
-          <span className="muted">起跑 {w.startAt ? new Date(w.startAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) : '未记录'}</span>
+          <span className="muted">
+            起跑{' '}
+            {w.startAt
+              ? new Date(w.startAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
+              : '未记录'}
+          </span>
           {a.kcal !== null ? (
             <>
               <span className="footer__dot" />
@@ -397,10 +439,17 @@ export function WorkoutPage({
               <div className="modal__head">
                 <div>
                   <div className="modal__title">删除这条记录？</div>
-                  <div className="modal__sub">{fmtDayCn(w.date)} · {fmtKm(w.distanceKm)} km · 删除后所有指标会重算</div>
+                  <div className="modal__sub">
+                    {fmtDayCn(w.date)} · {fmtKm(w.distanceKm)} km · 删除后所有指标会重算
+                  </div>
                 </div>
                 <span className="spacer" />
-                <button type="button" className="icon-btn" onClick={() => setConfirm(false)} aria-label="关闭">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setConfirm(false)}
+                  aria-label="关闭"
+                >
                   <X aria-hidden />
                 </button>
               </div>

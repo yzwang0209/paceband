@@ -38,7 +38,10 @@ await page.goto(BASE, { waitUntil: 'networkidle' })
 await shot('01-empty', { fullPage: true })
 
 // 载入示例数据
-await page.getByRole('button', { name: /先看示例|载入示例数据/ }).first().click()
+await page
+  .getByRole('button', { name: /先看示例|载入示例数据/ })
+  .first()
+  .click()
 await page.waitForTimeout(4800)
 await shot('02-today', { fullPage: true })
 

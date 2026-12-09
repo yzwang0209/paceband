@@ -1,5 +1,15 @@
 /** 今日：一个动词 + 证据，不做仪表盘堆叠 */
-import { Activity, ArrowRight, BarChart3, CalendarDays, Gauge, HeartPulse, Layers, ListFilter, Waves } from 'lucide-react'
+import {
+  Activity,
+  ArrowRight,
+  BarChart3,
+  CalendarDays,
+  Gauge,
+  HeartPulse,
+  Layers,
+  ListFilter,
+  Waves,
+} from 'lucide-react'
 import type { Analysis } from '../lib/series'
 import type { Route } from '../lib/router'
 import { ACWR_LABEL, fmtDayShort, fmtLoad, MODEL_LABEL } from '../lib/format'
@@ -216,14 +226,28 @@ export function TodayPage({
                 >
                   <span className="record-card__top">
                     <span className="record-card__date">{fmtDayShort(a.workout.date)}</span>
-                    <Chip>{a.workout.type === 'easy' ? '轻松跑' : a.workout.type === 'long' ? '长距离' : a.workout.type === 'tempo' ? '节奏跑' : a.workout.type === 'interval' ? '间歇' : a.workout.type === 'race' ? '比赛' : '其他'}</Chip>
+                    <Chip>
+                      {a.workout.type === 'easy'
+                        ? '轻松跑'
+                        : a.workout.type === 'long'
+                          ? '长距离'
+                          : a.workout.type === 'tempo'
+                            ? '节奏跑'
+                            : a.workout.type === 'interval'
+                              ? '间歇'
+                              : a.workout.type === 'race'
+                                ? '比赛'
+                                : '其他'}
+                    </Chip>
                   </span>
                   <span className="record-card__load">
                     {fmtLoad(a.load)}
                     <small>LOAD</small>
                   </span>
                   <span className="record-card__stats">
-                    <span>{a.workout.distanceKm === null ? '—' : `${a.workout.distanceKm.toFixed(2)} km`}</span>
+                    <span>
+                      {a.workout.distanceKm === null ? '—' : `${a.workout.distanceKm.toFixed(2)} km`}
+                    </span>
                     <span>{Math.round(a.workout.durationMin)} min</span>
                     <span>{a.workout.avgHr === null ? '无心率' : `${Math.round(a.workout.avgHr)} bpm`}</span>
                   </span>
@@ -232,7 +256,9 @@ export function TodayPage({
             </div>
             <div className="card__foot">
               <CalendarDays width={13} height={13} aria-hidden />
-              <span>训练 {analysis.totals.count} 次 · 累计 {Math.round(analysis.totals.distanceKm)} km</span>
+              <span>
+                训练 {analysis.totals.count} 次 · 累计 {Math.round(analysis.totals.distanceKm)} km
+              </span>
               <span className="spacer" />
               <span className="mono">{MODEL_LABEL[analysis.model]}</span>
             </div>
@@ -281,13 +307,17 @@ export function TodayPage({
               02 是不是每天都一样
             </div>
             <p style={{ fontSize: 13, color: 'var(--muted)', lineHeight: 1.7 }}>
-              单调性 = 7 天负荷均值 ÷ 标准差。高于 2.0 说明每天刺激接近，缺休息日；
-              应变把「总量 × 单调性」合成一个数。
+              单调性 = 7 天负荷均值 ÷ 标准差。高于 2.0 说明每天刺激接近，缺休息日； 应变把「总量 ×
+              单调性」合成一个数。
             </p>
             <div className="card__foot" style={{ marginTop: 10 }}>
-              <span className="mono">单调性 {analysis.monotony === null ? '—' : analysis.monotony.toFixed(2)}</span>
+              <span className="mono">
+                单调性 {analysis.monotony === null ? '—' : analysis.monotony.toFixed(2)}
+              </span>
               <span className="footer__dot" />
-              <span className="mono">应变 {analysis.strain === null ? '—' : Math.round(analysis.strain)}</span>
+              <span className="mono">
+                应变 {analysis.strain === null ? '—' : Math.round(analysis.strain)}
+              </span>
             </div>
           </div>
         </div>
@@ -305,7 +335,8 @@ export function TodayPage({
               <span className="mono">PI {analysis.pi7 === null ? '—' : analysis.pi7.toFixed(0)}</span>
               <span className="footer__dot" />
               <span className="mono">
-                解耦 {analysis.latestDecoupling ? `${analysis.latestDecoupling.decouplingPct.toFixed(1)}%` : '—'}
+                解耦{' '}
+                {analysis.latestDecoupling ? `${analysis.latestDecoupling.decouplingPct.toFixed(1)}%` : '—'}
               </span>
             </div>
           </div>

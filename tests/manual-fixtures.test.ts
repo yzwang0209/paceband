@@ -43,7 +43,9 @@ function readXml(path: string): string {
 }
 
 const CTX = buildLoadContext([], ATHLETE)
-const describeFixtures = existsSync('manual-test/Mi-fist-test/gpx-test/20261207户外跑步.gpx') ? describe : describe.skip
+const describeFixtures = existsSync('manual-test/Mi-fist-test/gpx-test/20261207户外跑步.gpx')
+  ? describe
+  : describe.skip
 
 function readBuffer(path: string): ArrayBuffer {
   const buf = readFileSync(new URL(path, import.meta.url))

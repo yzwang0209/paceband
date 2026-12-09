@@ -73,7 +73,13 @@ describe('采样清洗', () => {
 
 describe('finalizeDraft', () => {
   it('缺平均心率时用采样时间加权补算', () => {
-    const samples = Array.from({ length: 11 }, (_, i) => ({ t: i * 60, hr: 150 + (i > 5 ? 10 : 0), speed: 3, cadence: 176, altitude: null }))
+    const samples = Array.from({ length: 11 }, (_, i) => ({
+      t: i * 60,
+      hr: 150 + (i > 5 ? 10 : 0),
+      speed: 3,
+      cadence: 176,
+      altitude: null,
+    }))
     const { workout } = finalizeDraft(draft({ avgHr: null, maxHr: null, samples }), ATHLETE)
     expect(workout).not.toBeNull()
     expect(workout!.hasHr).toBe(true)
@@ -106,7 +112,13 @@ describe('finalizeDraft', () => {
   })
 
   it('时长缺失时用采样跨度兜底', () => {
-    const samples = Array.from({ length: 21 }, (_, i) => ({ t: i * 30, hr: 150, speed: 3, cadence: 176, altitude: null }))
+    const samples = Array.from({ length: 21 }, (_, i) => ({
+      t: i * 30,
+      hr: 150,
+      speed: 3,
+      cadence: 176,
+      altitude: null,
+    }))
     const { workout } = finalizeDraft(draft({ durationMin: 0, samples }), ATHLETE)
     expect(workout!.durationMin).toBeCloseTo(10, 1)
   })
@@ -134,7 +146,11 @@ describe('校验规则', () => {
   }
 
   it('时长必须为正', () => {
-    expect(validateWorkout({ ...base, durationMin: 0 }).some((i) => i.field === 'durationMin' && i.level === 'error')).toBe(true)
+    expect(
+      validateWorkout({ ...base, durationMin: 0 }).some(
+        (i) => i.field === 'durationMin' && i.level === 'error',
+      ),
+    ).toBe(true)
   })
 
   it('距离为负报错', () => {

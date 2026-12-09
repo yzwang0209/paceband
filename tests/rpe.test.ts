@@ -64,7 +64,9 @@ describe('RPE 表', () => {
 })
 
 describe('个人 RPE → %HRR 校准', () => {
-  const pairs = [4, 5, 6, 7, 8].map((rpe) => workout({ rpe, avgHr: hrFor(rpeToPct(rpe)), hasHr: true, loadBasis: 'hr' }))
+  const pairs = [4, 5, 6, 7, 8].map((rpe) =>
+    workout({ rpe, avgHr: hrFor(rpeToPct(rpe)), hasHr: true, loadBasis: 'hr' }),
+  )
 
   it('有 ≥4 对样本时建立个人模型', () => {
     const model = buildRpeModel(pairs, ATHLETE)!
@@ -93,7 +95,9 @@ describe('RPE 进入负荷计算', () => {
   })
 
   it('有个人校准时置信度升到 medium', () => {
-    const pairs = [4, 5, 6, 7, 8].map((rpe) => workout({ rpe, avgHr: hrFor(rpeToPct(rpe)), hasHr: true, loadBasis: 'hr' }))
+    const pairs = [4, 5, 6, 7, 8].map((rpe) =>
+      workout({ rpe, avgHr: hrFor(rpeToPct(rpe)), hasHr: true, loadBasis: 'hr' }),
+    )
     const ctx = buildLoadContext(pairs, ATHLETE)
     const a = analyzeWorkout(workout({ rpe: 6 }), ctx, 'banister')
     expect(a.loadBasis).toBe('rpe')

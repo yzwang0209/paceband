@@ -11,7 +11,14 @@ export function Toaster() {
   return (
     <div className="toasts" role="status" aria-live="polite">
       {toasts.map((t) => {
-        const Icon = t.tone === 'success' ? CheckCircle2 : t.tone === 'warn' ? AlertTriangle : t.tone === 'error' ? XCircle : Info
+        const Icon =
+          t.tone === 'success'
+            ? CheckCircle2
+            : t.tone === 'warn'
+              ? AlertTriangle
+              : t.tone === 'error'
+                ? XCircle
+                : Info
         return (
           <div key={t.id} className={`toast toast--${t.tone}`} onClick={() => dismiss(t.id)}>
             <Icon aria-hidden />

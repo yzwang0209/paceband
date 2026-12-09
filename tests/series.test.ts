@@ -93,10 +93,7 @@ describe('buildAnalysis 汇总', () => {
   })
 
   it('无心率记录走配速估算，并计入估算占比', () => {
-    const workouts = [
-      run('2026-09-01'),
-      run('2026-09-02', { hasHr: false, avgHr: null, maxHr: null }),
-    ]
+    const workouts = [run('2026-09-01'), run('2026-09-02', { hasHr: false, avgHr: null, maxHr: null })]
     const a = buildAnalysis(workouts, ATHLETE, 'banister', '2026-09-03')
     const est = a.analyses.find((x) => x.workout.date === '2026-09-02')!
     expect(est.loadBasis).toBe('pace')
@@ -123,7 +120,14 @@ describe('buildAnalysis 汇总', () => {
   it('没有可用负荷的记录不会拉低 ACWR 分母以外的统计', () => {
     const workouts = [
       ...series(30),
-      run('2026-10-02', { hasHr: false, avgHr: null, maxHr: null, distanceKm: null, durationMin: 30, type: 'other' }),
+      run('2026-10-02', {
+        hasHr: false,
+        avgHr: null,
+        maxHr: null,
+        distanceKm: null,
+        durationMin: 30,
+        type: 'other',
+      }),
     ]
     const a = buildAnalysis(workouts, ATHLETE, 'banister', '2026-10-02')
     const none = a.analyses.find((x) => x.workout.durationMin === 30 && x.workout.distanceKm === null)!

@@ -77,7 +77,9 @@ export interface Analysis {
 const EMPTY_TOTALS = { load: 0, minutes: 0, distanceKm: 0, count: 0 }
 
 function sortWorkouts(ws: Workout[]): Workout[] {
-  return [...ws].sort((a, b) => (a.date === b.date ? (a.startAt ?? '').localeCompare(b.startAt ?? '') : a.date.localeCompare(b.date)))
+  return [...ws].sort((a, b) =>
+    a.date === b.date ? (a.startAt ?? '').localeCompare(b.startAt ?? '') : a.date.localeCompare(b.date),
+  )
 }
 
 export function buildAnalysis(
@@ -241,7 +243,9 @@ export function buildAnalysis(
     .sort((a, b) => b.date.localeCompare(a.date))
 
   // 决策优先参考最近一次长距离（结构最接近「耐力是否够用」这个问题）
-  const latestLong = decouplings.find((d) => analyses.find((a) => a.workout.id === d.workoutId)?.workout.type === 'long')
+  const latestLong = decouplings.find(
+    (d) => analyses.find((a) => a.workout.id === d.workoutId)?.workout.type === 'long',
+  )
 
   // 估算负荷占比：近 28 天
   const last28 = dayList.slice(-28)
@@ -360,7 +364,8 @@ export function buildAnalysis(
       rpeShare,
       zoneHrShare,
       rpeZoneShare,
-      hrWorkoutShare: sortedAsc.length > 0 ? analyses.filter((a) => a.workout.hasHr).length / sortedAsc.length : 0,
+      hrWorkoutShare:
+        sortedAsc.length > 0 ? analyses.filter((a) => a.workout.hasHr).length / sortedAsc.length : 0,
       loadWorkouts: analyses.filter((a) => a.load !== null).length,
     },
     modelWeeks,
@@ -420,7 +425,18 @@ function emptyAnalysis(athlete: Athlete, model: LoadModel, asOf: string): Analys
       hasData: false,
       hasHrData: false,
     }),
-    coverage: { historyDays: 0, observedDays: 0, recent7Load: 0, estimatedShare: 0, paceShare: 0, rpeShare: 0, zoneHrShare: 0, rpeZoneShare: 0, hrWorkoutShare: 0, loadWorkouts: 0 },
+    coverage: {
+      historyDays: 0,
+      observedDays: 0,
+      recent7Load: 0,
+      estimatedShare: 0,
+      paceShare: 0,
+      rpeShare: 0,
+      zoneHrShare: 0,
+      rpeZoneShare: 0,
+      hrWorkoutShare: 0,
+      loadWorkouts: 0,
+    },
     modelWeeks: { banister: [], edwards: [], lucia: [] },
     totals: { ...EMPTY_TOTALS },
     hasData: false,
@@ -439,7 +455,14 @@ export function lastDays(a: Analysis, n: number): DailyPoint[] {
 }
 
 /** 训练总时长里的区间占比（分钟） */
-export function zoneShare(z: ZoneMinutes): { z0: number; z1: number; z2: number; z3: number; z4: number; z5: number } {
+export function zoneShare(z: ZoneMinutes): {
+  z0: number
+  z1: number
+  z2: number
+  z3: number
+  z4: number
+  z5: number
+} {
   const total = z.z0 + zoneTotal5(z)
   if (total <= 0.01) return { z0: 0, z1: 0, z2: 0, z3: 0, z4: 0, z5: 0 }
   return {

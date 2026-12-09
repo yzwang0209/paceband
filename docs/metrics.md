@@ -9,14 +9,14 @@ HRR = HRmax − HRrest
 区间边界 = HRrest + HRR × 百分比
 ```
 
-| 区间 | %HRR | 含义 |
-|---|---|---|
-| Z0 | < 50% | 热身、恢复（单独统计，不计入 Edwards） |
-| Z1 | 50–60% | 轻松 |
-| Z2 | 60–70% | 有氧 |
-| Z3 | 70–80% | 稳态 |
-| Z4 | 80–90% | 阈值 |
-| Z5 | 90–100% | 无氧 |
+| 区间 | %HRR    | 含义                                   |
+| ---- | ------- | -------------------------------------- |
+| Z0   | < 50%   | 热身、恢复（单独统计，不计入 Edwards） |
+| Z1   | 50–60%  | 轻松                                   |
+| Z2   | 60–70%  | 有氧                                   |
+| Z3   | 70–80%  | 稳态                                   |
+| Z4   | 80–90%  | 阈值                                   |
+| Z5   | 90–100% | 无氧                                   |
 
 展示用**三区聚合**（同时作为 Lucia 的三区）：
 
@@ -46,12 +46,12 @@ ACWR_ewma  = EWMA_7 / EWMA_28
 
 ### 分级
 
-| 区间 | 判定 |
-|---|---|
-| < 0.8 | 偏低 |
-| 0.8 – 1.3 | 合理 |
-| 1.3 – 1.5 | 偏高 |
-| > 1.5 | 高风险 |
+| 区间      | 判定   |
+| --------- | ------ |
+| < 0.8     | 偏低   |
+| 0.8 – 1.3 | 合理   |
+| 1.3 – 1.5 | 偏高   |
+| > 1.5     | 高风险 |
 
 ### 置信带
 
@@ -63,13 +63,13 @@ ACWR_ewma  = EWMA_7 / EWMA_28
 
 ### 样本门槛
 
-| 条件 | 行为 |
-|---|---|
-| 历史 < 21 天 | 不显示比值；首页先给「本次训练」解读与 1/7/21/28 天解锁进度 |
-| 有记录天数 < 8 天 | 不显示比值：日历跨度不等于训练天数 |
-| 近 7 天负荷 = 0 | 显示「本周无训练」，不推断加量 |
-| 21 ≤ 历史 < 28 天 | 显示比值，但标注「EWMA-28 仍在预热」 |
-| 28 天窗口负荷全为 0 | 比值为 null，绝不返回 ∞ 或 NaN |
+| 条件                | 行为                                                        |
+| ------------------- | ----------------------------------------------------------- |
+| 历史 < 21 天        | 不显示比值；首页先给「本次训练」解读与 1/7/21/28 天解锁进度 |
+| 有记录天数 < 8 天   | 不显示比值：日历跨度不等于训练天数                          |
+| 近 7 天负荷 = 0     | 显示「本周无训练」，不推断加量                              |
+| 21 ≤ 历史 < 28 天   | 显示比值，但标注「EWMA-28 仍在预热」                        |
+| 28 天窗口负荷全为 0 | 比值为 null，绝不返回 ∞ 或 NaN                              |
 
 ### 与文献的差异
 
@@ -98,11 +98,11 @@ PI = (低强度% + 高强度%) − 中等强度%
 
 范围 −100…+100。
 
-| PI | 解释 |
-|---|---|
-| > 20 | 两极化明显（多数很容易 + 少量很难） |
-| −20…20 | 金字塔 |
-| < −20 | 中等强度过多（灰色地带） |
+| PI     | 解释                                |
+| ------ | ----------------------------------- |
+| > 20   | 两极化明显（多数很容易 + 少量很难） |
+| −20…20 | 金字塔                              |
+| < −20  | 中等强度过多（灰色地带）            |
 
 **PI 是本项目的自定义指标，不是文献标准**（文献中的 polarization index 定义不同）。论文中必须明确说明这一点，避免冒充既有指标。
 
@@ -143,10 +143,10 @@ else                 → 维持；无质量课或中强度过多时给结构调�
 
 叠加修正：
 
-| 条件 | 建议 |
-|---|---|
-| 单调性 > 2.0 | 本周插入 1 天完全休息 |
-| 解耦 > 5% | 长距离配速下调 5–10 秒/公里 |
+| 条件                    | 建议                               |
+| ----------------------- | ---------------------------------- |
+| 单调性 > 2.0            | 本周插入 1 天完全休息              |
+| 解耦 > 5%               | 长距离配速下调 5–10 秒/公里        |
 | 中强度 > 85% 且无质量课 | 加入一次 20 分钟节奏跑（不加总量） |
 
 输出包含：一个动词、一句理由、三条依据、一条可执行建议、必要的置信度提示（基线不足 / 估算占比高）。
@@ -155,17 +155,17 @@ else                 → 维持；无质量课或中强度过多时给结构调�
 
 ## 8. 缺失值与边界
 
-| 情况 | 处理 |
-|---|---|
-| 无心率、有 RPE | 按 RPE → %HRR 估算，标 low（个人校准后 medium） |
-| 无心率、无 RPE、有配速 | 按 GAP 配速估算，标 low（个人回归后 medium） |
-| 无心率、无 RPE、无距离 | 不计算负荷，不计入 ACWR |
-| 有海拔 | 配速估算、分段与解耦使用 GAP 速度 |
-| 只有总爬升 | 按平均坡度做一次粗略 GAP 修正，标 `average` |
-| 心率区间无覆盖 | 该次只按平均心率整段归区 |
-| 时长为 0 | 导入时拦截（至少 1 分钟） |
-| 未来日期 | 导入时拦截 |
-| 跨年周 | 以周一为起点，按日历日连续计算 |
+| 情况                   | 处理                                            |
+| ---------------------- | ----------------------------------------------- |
+| 无心率、有 RPE         | 按 RPE → %HRR 估算，标 low（个人校准后 medium） |
+| 无心率、无 RPE、有配速 | 按 GAP 配速估算，标 low（个人回归后 medium）    |
+| 无心率、无 RPE、无距离 | 不计算负荷，不计入 ACWR                         |
+| 有海拔                 | 配速估算、分段与解耦使用 GAP 速度               |
+| 只有总爬升             | 按平均坡度做一次粗略 GAP 修正，标 `average`     |
+| 心率区间无覆盖         | 该次只按平均心率整段归区                        |
+| 时长为 0               | 导入时拦截（至少 1 分钟）                       |
+| 未来日期               | 导入时拦截                                      |
+| 跨年周                 | 以周一为起点，按日历日连续计算                  |
 
 ## 9. GAP、RPE 与能量
 
@@ -207,8 +207,8 @@ kcal = VO2 × 体重(kg) / 1000 × 5 × 分钟
 
 ## 参考文献
 
-- Gabbett TJ. The training—injury prevention paradox: should athletes be training smarter and harder? *British Journal of Sports Medicine*. 2016;50(5):273–280.
-- Impellizzeri FM, Tenan MS, Kempton T, Novak A, Coutts AJ. Acute:chronic workload ratio: conceptual issues and fundamental pitfalls. *International Journal of Sports Physiology and Performance*. 2020;15(6):907–913.
-- Williams S, West S, Cross MJ, Stokes KA. Better way to determine the acute:chronic workload ratio? *British Journal of Sports Medicine*. 2017;51(3):209–210.
-- Riegel PS. Athletic records and human endurance. *American Scientist*. 1981;69(3):285–290.
-- Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. *Journal of Applied Physiology*. 2002;93(3):1039–1046.
+- Gabbett TJ. The training—injury prevention paradox: should athletes be training smarter and harder? _British Journal of Sports Medicine_. 2016;50(5):273–280.
+- Impellizzeri FM, Tenan MS, Kempton T, Novak A, Coutts AJ. Acute:chronic workload ratio: conceptual issues and fundamental pitfalls. _International Journal of Sports Physiology and Performance_. 2020;15(6):907–913.
+- Williams S, West S, Cross MJ, Stokes KA. Better way to determine the acute:chronic workload ratio? _British Journal of Sports Medicine_. 2017;51(3):209–210.
+- Riegel PS. Athletic records and human endurance. _American Scientist_. 1981;69(3):285–290.
+- Minetti AE, Moia C, Roi GS, Susta D, Ferretti G. Energy cost of walking and running at extreme uphill and downhill slopes. _Journal of Applied Physiology_. 2002;93(3):1039–1046.

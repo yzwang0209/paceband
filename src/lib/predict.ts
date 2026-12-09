@@ -9,7 +9,7 @@
 import type { Workout } from './types'
 
 const RIEGEL = 1.06
-const CONSERVATIVE = 1.10
+const CONSERVATIVE = 1.1
 const HALF_KM = 21.0975
 const FULL_KM = 42.195
 

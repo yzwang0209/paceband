@@ -2,7 +2,18 @@
 import { useState } from 'react'
 import { Activity, ArrowRight, CalendarDays, Footprints, HeartPulse, Timer, X } from 'lucide-react'
 import type { Analysis } from '../lib/series'
-import { ACWR_LABEL, fmtDayShort, fmtHr, fmtKm, fmtLoad, fmtMinutesShort, fmtPace, fmtPct, fmtWeekdayShort, MODEL_LABEL } from '../lib/format'
+import {
+  ACWR_LABEL,
+  fmtDayShort,
+  fmtHr,
+  fmtKm,
+  fmtLoad,
+  fmtMinutesShort,
+  fmtPace,
+  fmtPct,
+  fmtWeekdayShort,
+  MODEL_LABEL,
+} from '../lib/format'
 import { weekLabel } from '../lib/date'
 import { Chip, levelTone } from './primitives'
 import { decouplingLabel } from '../lib/decoupling'
@@ -19,8 +30,20 @@ export function WeekCard({ analysis, onOpenRecords }: { analysis: Analysis; onOp
       ? (latest.workout.durationMin * 60) / latest.workout.distanceKm
       : null
   const latestHr = latest?.workout.avgHr ?? null
-  const latestLabel = decoupling ? '最近解耦' : latestPace !== null ? '最近配速' : latestHr !== null ? '最近心率' : '本周训练'
-  const LatestIcon = decoupling ? HeartPulse : latestPace !== null ? Activity : latestHr !== null ? HeartPulse : Footprints
+  const latestLabel = decoupling
+    ? '最近解耦'
+    : latestPace !== null
+      ? '最近配速'
+      : latestHr !== null
+        ? '最近心率'
+        : '本周训练'
+  const LatestIcon = decoupling
+    ? HeartPulse
+    : latestPace !== null
+      ? Activity
+      : latestHr !== null
+        ? HeartPulse
+        : Footprints
 
   return (
     <section className="card card--tight" aria-labelledby="week-title">
@@ -244,9 +267,7 @@ export function ModelSwitch({
         ))}
       </div>
       {note ? (
-        <p className="model-note">
-          三种模型的量纲不同，只比较相对变化。切换后所有曲线与结论同步重算。
-        </p>
+        <p className="model-note">三种模型的量纲不同，只比较相对变化。切换后所有曲线与结论同步重算。</p>
       ) : null}
     </div>
   )

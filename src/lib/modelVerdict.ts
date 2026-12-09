@@ -6,18 +6,38 @@
  * 这不是「该加量」的证据。所以判定必须和首页共用同一组门槛，
  * 不能只在 Today 里挡一次。
  */
-import { MIN_OBSERVED_DAYS } from './decide'
+import { MAX_ESTIMATED_SHARE, MIN_OBSERVED_DAYS } from './decide'
 
 export interface CoverageGate {
   observedDays: number
   recent7Load: number
+  /** 仅配速估算的负荷占比；与首页 decide() 使用同一阈值 */
+  paceShare?: number
+}
+
+export type GateReason = 'ok' | 'no-recent' | 'few-days' | 'estimated'
+
+export interface Gate {
+  ready: boolean
+  reason: GateReason
 }
 
 export type ModelVerdict = '加量' | '维持' | '减量' | '数据不足'
 
-/** 近 7 天有负荷，且有记录的天数达到建基线的最低要求 */
+/**
+ * 与 decide() 完全同序的门槛：近期负荷 → 记录天数 → 配速估算占比。
+ * 负荷页不能再只看前两项，否则 100% 配速估算的数据会在这里被判成「加量」。
+ */
+export function coverageGate(c: CoverageGate): Gate {
+  if (c.recent7Load <= 0.01) return { ready: false, reason: 'no-recent' }
+  if (c.observedDays < MIN_OBSERVED_DAYS) return { ready: false, reason: 'few-days' }
+  if (c.paceShare !== undefined && c.paceShare > MAX_ESTIMATED_SHARE)
+    return { ready: false, reason: 'estimated' }
+  return { ready: true, reason: 'ok' }
+}
+
 export function coverageReady(c: CoverageGate): boolean {
-  return c.recent7Load > 0.01 && c.observedDays >= MIN_OBSERVED_DAYS
+  return coverageGate(c).ready
 }
 
 /** 与 decide() 的阈值保持一致：>1.5 减量，>1.3 维持，<0.8 加量，其余维持 */

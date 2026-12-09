@@ -32,21 +32,21 @@
 
 ## 目录职责
 
-| 路径 | 职责 | 不允许做的事 |
-|---|---|---|
-| `lib/parse/*` | 把四种格式变成 `WorkoutDraft` | 不写 store，不算负荷 |
-| `lib/parse/normalize.ts` | 清洗采样、补算汇总、统一字段 | 不做展示格式化 |
-| `lib/validate.ts` | 全部范围与一致性规则 | 不依赖 React |
-| `lib/load.ts` | 三种 TRIMP、强度估算、负荷置信度 | 不做区间展示聚合 |
-| `lib/gap.ts` | 海拔平滑、爬升、GAP 速度 | 不读 store，不决定 UI |
-| `lib/rpe.ts` | RPE 表、个人 RPE→%HRR 校准、sRPE | 不直接算 TRIMP |
-| `lib/energy.ts` | ACSM 能量估算 | 不参与 ACWR |
-| `lib/zones.ts` | 区间定义、区间时间、PI | 不读 store |
-| `lib/acwr.ts` | EWMA / rolling / bootstrap | 不决定 UI 颜色 |
-| `lib/series.ts` | 唯一派生入口，产出 `Analysis` | 不直接改 store |
-| `lib/store.ts` | 记录与运动员参数 | 不存派生结果（避免脏数据） |
-| `components/*` | 展示与交互 | 不重复实现算法 |
-| `pages/*` | 组合组件 | 不各自计算指标 |
+| 路径                     | 职责                             | 不允许做的事               |
+| ------------------------ | -------------------------------- | -------------------------- |
+| `lib/parse/*`            | 把四种格式变成 `WorkoutDraft`    | 不写 store，不算负荷       |
+| `lib/parse/normalize.ts` | 清洗采样、补算汇总、统一字段     | 不做展示格式化             |
+| `lib/validate.ts`        | 全部范围与一致性规则             | 不依赖 React               |
+| `lib/load.ts`            | 三种 TRIMP、强度估算、负荷置信度 | 不做区间展示聚合           |
+| `lib/gap.ts`             | 海拔平滑、爬升、GAP 速度         | 不读 store，不决定 UI      |
+| `lib/rpe.ts`             | RPE 表、个人 RPE→%HRR 校准、sRPE | 不直接算 TRIMP             |
+| `lib/energy.ts`          | ACSM 能量估算                    | 不参与 ACWR                |
+| `lib/zones.ts`           | 区间定义、区间时间、PI           | 不读 store                 |
+| `lib/acwr.ts`            | EWMA / rolling / bootstrap       | 不决定 UI 颜色             |
+| `lib/series.ts`          | 唯一派生入口，产出 `Analysis`    | 不直接改 store             |
+| `lib/store.ts`           | 记录与运动员参数                 | 不存派生结果（避免脏数据） |
+| `components/*`           | 展示与交互                       | 不重复实现算法             |
+| `pages/*`                | 组合组件                         | 不各自计算指标             |
 
 **硬约束：所有派生指标只由 `buildAnalysis()` 产出。** 界面组件里出现的任何数字都必须来自 `Analysis`，否则不同页面会给出不一致的结论。
 
@@ -98,14 +98,14 @@ buildAnalysis(workouts, athlete, model, asOf):
 
 ## 失败处理
 
-| 场景 | 行为 |
-|---|---|
-| 文件格式不支持 | 逐文件报错，不阻断其他文件 |
-| FIT 损坏 / 无会话 | 返回 `errors`，导入面板列出 |
-| 日期无法解析 | 该行标红，不能勾选导入 |
-| 无心率且无距离 | 允许入库，但 `loadBasis = 'none'`，只计次数与时长 |
-| 心率超过设定 HRmax | 警告而非拦截（可能是参数设置错误） |
-| 重复记录 | 同日期 + 时长差 ≤ 1 分钟 + 距离差 ≤ 0.15 km 自动跳过 |
+| 场景               | 行为                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------- |
+| 文件格式不支持     | 逐文件报错，不阻断其他文件                                                                        |
+| FIT 损坏 / 无会话  | 返回 `errors`，导入面板列出                                                                       |
+| 日期无法解析       | 该行标红，不能勾选导入                                                                            |
+| 无心率且无距离     | 允许入库，但 `loadBasis = 'none'`，只计次数与时长                                                 |
+| 心率超过设定 HRmax | 警告而非拦截（可能是参数设置错误）                                                                |
+| 重复记录           | 同日期 + 开始时间差 ≤ 20 分钟（两边都有 startAt 时）+ 时长差 ≤ 1 分钟 + 距离差 ≤ 0.15 km 自动跳过 |
 
 ## 可访问性与响应式
 

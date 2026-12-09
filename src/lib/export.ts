@@ -28,7 +28,18 @@ export function downloadFile(filename: string, content: string, mime = 'text/csv
 /** 周报表：周负荷、ACWR、单调性需要的原料都在里面 */
 export function exportWeeklyCsv(analysis: Analysis): void {
   const rows: (string | number | null)[][] = [
-    ['week_start', 'week_end', 'load', 'minutes', 'distance_km', 'sessions', 'acwr_ewma', 'acwr_rolling', 'level', 'model'],
+    [
+      'week_start',
+      'week_end',
+      'load',
+      'minutes',
+      'distance_km',
+      'sessions',
+      'acwr_ewma',
+      'acwr_rolling',
+      'level',
+      'model',
+    ],
   ]
   for (const w of analysis.weeks) {
     const day = analysis.dayByDate[w.end > analysis.asOf ? analysis.asOf : w.end]
@@ -49,9 +60,24 @@ export function exportWeeklyCsv(analysis: Analysis): void {
 }
 
 /** 单次分段表 */
-export function exportSplitsCsv(name: string, splits: Split[], meta: { date: string; type: string; durationMin: number }): void {
+export function exportSplitsCsv(
+  name: string,
+  splits: Split[],
+  meta: { date: string; type: string; durationMin: number },
+): void {
   const rows: (string | number | null)[][] = [
-    ['date', 'type', 'total_min', 'split', 'km', 'duration', 'pace_per_km', 'gap_pace_per_km', 'avg_hr', 'cadence'],
+    [
+      'date',
+      'type',
+      'total_min',
+      'split',
+      'km',
+      'duration',
+      'pace_per_km',
+      'gap_pace_per_km',
+      'avg_hr',
+      'cadence',
+    ],
   ]
   for (const s of splits) {
     rows.push([

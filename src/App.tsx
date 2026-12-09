@@ -130,7 +130,9 @@ export function App() {
           <div className="topbar__meta">
             <span className="topbar__week">{week}</span>
             <span className="topbar__tag">
-              {analysis.coverage.observedDays > 0 ? `${analysis.coverage.observedDays} 天有记录 · 本地存储` : '本地存储 · 无需账号'}
+              {analysis.coverage.observedDays > 0
+                ? `${analysis.coverage.observedDays} 天有记录 · 本地存储`
+                : '本地存储 · 无需账号'}
             </span>
           </div>
 
@@ -183,7 +185,8 @@ export function App() {
               onClick={() => ui.openImport('guide')}
             >
               <UploadCloud aria-hidden />
-              <span>导入记录</span>
+              <span className="hide-xs">导入记录</span>
+              <span className="show-xs">导入</span>
             </button>
           </div>
         </div>
@@ -221,7 +224,10 @@ export function App() {
 
         {!hasHydrated ? (
           <div className="page">
-            <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 420, margin: '80px auto' }}>
+            <div
+              className="card"
+              style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 420, margin: '80px auto' }}
+            >
               <span className="spinner" />
               <span style={{ fontSize: 13.5, color: 'var(--muted)' }}>正在读取本机记录…</span>
             </div>
@@ -249,7 +255,9 @@ export function App() {
           <span className="footer__dot" />
           <span>本工具用于训练负荷参考，不构成医疗建议</span>
           <span className="spacer" />
-          <span className="mono">HRmax {athlete.hrMax} · HRrest {athlete.hrRest}</span>
+          <span className="mono">
+            HRmax {athlete.hrMax} · HRrest {athlete.hrRest}
+          </span>
         </div>
       </footer>
 
@@ -280,9 +288,16 @@ export function App() {
               background: 'rgba(88,199,224,.06)',
             }}
           >
-            <UploadCloud width={28} height={28} aria-hidden style={{ margin: '0 auto 10px', color: 'var(--cyan)' }} />
+            <UploadCloud
+              width={28}
+              height={28}
+              aria-hidden
+              style={{ margin: '0 auto 10px', color: 'var(--cyan)' }}
+            />
             <div style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>松手开始解析</div>
-            <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>FIT / GPX / TCX / CSV · 支持多文件</div>
+            <div style={{ color: 'var(--muted)', fontSize: 13, marginTop: 6 }}>
+              FIT / GPX / TCX / CSV · 支持多文件
+            </div>
           </div>
         </div>
       ) : null}

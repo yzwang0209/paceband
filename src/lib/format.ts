@@ -34,7 +34,10 @@ export function fmtPaceInput(secPerKm: number | null): string {
 
 /** 5:42 / 5'42" / 342 → 秒/公里；无法识别返回 null */
 export function parsePaceInput(raw: string): number | null {
-  const s = raw.trim().replace(/["'”’]/g, ':').replace(/:+$/, '')
+  const s = raw
+    .trim()
+    .replace(/["'”’]/g, ':')
+    .replace(/:+$/, '')
   if (!s) return null
   const m = s.match(/^(\d{1,2}):(\d{1,2})$/)
   if (m) {

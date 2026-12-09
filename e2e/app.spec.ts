@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url'
 const FIT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public/samples/watch-original.fit')
 
 async function loadDemo(page: Page) {
-  await page.getByRole('button', { name: /先看示例/ }).first().click()
+  await page
+    .getByRole('button', { name: /先看示例/ })
+    .first()
+    .click()
   await expect(page.locator('.demo-bar')).toBeVisible()
   await expect(page.locator('.decision__verb')).toBeVisible({ timeout: 30_000 })
 }
@@ -106,11 +109,17 @@ test.describe('核心流程', () => {
     )
     expect(overflow).toEqual([])
 
-    const title = await page.locator('.section-head__title', { hasText: '为什么是这个结论' }).first().boundingBox()
+    const title = await page
+      .locator('.section-head__title', { hasText: '为什么是这个结论' })
+      .first()
+      .boundingBox()
     expect(title).not.toBeNull()
     expect(title!.height).toBeLessThan(35)
 
-    const action = await page.locator('.section-head > .link').first().evaluate((el) => getComputedStyle(el).whiteSpace)
+    const action = await page
+      .locator('.section-head > .link')
+      .first()
+      .evaluate((el) => getComputedStyle(el).whiteSpace)
     expect(action).toBe('nowrap')
   })
 })

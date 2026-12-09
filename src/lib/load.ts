@@ -79,10 +79,13 @@ export function buildLoadContext(workouts: Workout[], athlete: Athlete): LoadCon
   }
   const fit = xs.length >= 6 ? linreg(xs, ys) : null
   const paceModel =
-    fit && fit.b > 0.02 && fit.r2 >= 0.2
-      ? { a: fit.a, b: fit.b, r2: fit.r2, n: xs.length }
-      : null
-  return { athlete, paceModel, rpeModel: buildRpeModel(workouts, athlete), thresholdPaceSecPerKm: athlete.thresholdPaceSecPerKm }
+    fit && fit.b > 0.02 && fit.r2 >= 0.2 ? { a: fit.a, b: fit.b, r2: fit.r2, n: xs.length } : null
+  return {
+    athlete,
+    paceModel,
+    rpeModel: buildRpeModel(workouts, athlete),
+    thresholdPaceSecPerKm: athlete.thresholdPaceSecPerKm,
+  }
 }
 
 export function estimateIntensity(

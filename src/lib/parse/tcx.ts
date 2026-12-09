@@ -81,8 +81,7 @@ export function parseTcx(text: string): TcxParseResult {
     const idText = firstText(activity, 'Id')
     const lapStartText = laps[0]?.getAttribute('StartTime') ?? null
     const declaredStart = idText ? new Date(idText) : lapStartText ? new Date(lapStartText) : null
-    let baseTime: Date | null =
-      declaredStart && !Number.isNaN(declaredStart.getTime()) ? declaredStart : null
+    let baseTime: Date | null = declaredStart && !Number.isNaN(declaredStart.getTime()) ? declaredStart : null
 
     const samples: WorkoutSample[] = []
     const positions: GeoPoint[] = []
@@ -121,7 +120,10 @@ export function parseTcx(text: string): TcxParseResult {
       samples.push({
         t: Math.round(elapsed * 10) / 10,
         hr,
-        speed: speed !== null && Number.isFinite(speed) && speed >= 0 && speed <= 12.5 ? Math.round(speed * 1000) / 1000 : null,
+        speed:
+          speed !== null && Number.isFinite(speed) && speed >= 0 && speed <= 12.5
+            ? Math.round(speed * 1000) / 1000
+            : null,
         cadence: cadence !== null && Number.isFinite(cadence) ? Math.round(cadence) : null,
         altitude:
           altitude !== null && Number.isFinite(altitude) && altitude >= -500 && altitude <= 9000

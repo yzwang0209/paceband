@@ -106,7 +106,9 @@
   font-size: 14px;
   color: var(--ink-soft);
   border-bottom: 2px solid transparent;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
 .nav__link svg {
@@ -240,16 +242,36 @@
   min-width: 0;
 }
 
-.span-hero { grid-column: span 7; }
-.span-side { grid-column: span 5; }
-.span-chart { grid-column: span 8; }
-.span-zones { grid-column: span 4; }
-.span-7 { grid-column: span 7; }
-.span-5 { grid-column: span 5; }
-.span-6 { grid-column: span 6; }
-.span-4 { grid-column: span 4; }
-.span-3 { grid-column: span 3; }
-.span-12 { grid-column: span 12; }
+.span-hero {
+  grid-column: span 7;
+}
+.span-side {
+  grid-column: span 5;
+}
+.span-chart {
+  grid-column: span 8;
+}
+.span-zones {
+  grid-column: span 4;
+}
+.span-7 {
+  grid-column: span 7;
+}
+.span-5 {
+  grid-column: span 5;
+}
+.span-6 {
+  grid-column: span 6;
+}
+.span-4 {
+  grid-column: span 4;
+}
+.span-3 {
+  grid-column: span 3;
+}
+.span-12 {
+  grid-column: span 12;
+}
 
 .stack {
   display: flex;
@@ -412,9 +434,16 @@
   opacity: 0.45;
 }
 
-.lane-ticks i:nth-child(1) { height: 4px; }
-.lane-ticks i:nth-child(2) { height: 7px; }
-.lane-ticks i:nth-child(3) { height: 10px; opacity: 0.85; }
+.lane-ticks i:nth-child(1) {
+  height: 4px;
+}
+.lane-ticks i:nth-child(2) {
+  height: 7px;
+}
+.lane-ticks i:nth-child(3) {
+  height: 10px;
+  opacity: 0.85;
+}
 
 /* ---------- 按钮 ---------- */
 .btn {
@@ -432,8 +461,11 @@
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
-    color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 
 .btn svg {
@@ -605,11 +637,21 @@
   flex-shrink: 0;
 }
 
-.dot--good { background: var(--green); }
-.dot--warn { background: var(--amber); }
-.dot--risk { background: var(--red); }
-.dot--cyan { background: var(--cyan); }
-.dot--low { background: var(--zone-low); }
+.dot--good {
+  background: var(--green);
+}
+.dot--warn {
+  background: var(--amber);
+}
+.dot--risk {
+  background: var(--red);
+}
+.dot--cyan {
+  background: var(--cyan);
+}
+.dot--low {
+  background: var(--zone-low);
+}
 
 /* ---------- 决策卡 ---------- */
 .decision {
@@ -617,16 +659,24 @@
   overflow: hidden;
   padding: var(--s5) var(--s5) var(--s4);
   border-left: 3px solid var(--tone, var(--cyan));
-  background:
-    linear-gradient(180deg, rgba(34, 48, 63, 0.72) 0%, rgba(26, 38, 52, 0.96) 60%),
-    var(--surface);
+  background: linear-gradient(180deg, rgba(34, 48, 63, 0.72) 0%, rgba(26, 38, 52, 0.96) 60%), var(--surface);
 }
 
-.decision--good { --tone: var(--green); }
-.decision--warn { --tone: var(--amber); }
-.decision--risk { --tone: var(--red); }
-.decision--neutral { --tone: var(--cyan); }
-.decision--muted { --tone: var(--muted); }
+.decision--good {
+  --tone: var(--green);
+}
+.decision--warn {
+  --tone: var(--amber);
+}
+.decision--risk {
+  --tone: var(--red);
+}
+.decision--neutral {
+  --tone: var(--cyan);
+}
+.decision--muted {
+  --tone: var(--muted);
+}
 
 .decision__deco {
   position: absolute;
@@ -730,9 +780,15 @@
   color: var(--muted);
 }
 
-.evidence__item--good .evidence__icon { color: var(--green); }
-.evidence__item--warn .evidence__icon { color: var(--amber); }
-.evidence__item--risk .evidence__icon { color: var(--red-text); }
+.evidence__item--good .evidence__icon {
+  color: var(--green);
+}
+.evidence__item--warn .evidence__icon {
+  color: var(--amber);
+}
+.evidence__item--risk .evidence__icon {
+  color: var(--red-text);
+}
 
 .decision__action {
   margin-top: var(--s4);
@@ -855,8 +911,12 @@
   margin-left: 8px;
 }
 
-.stat__delta--up { color: var(--orange-text); }
-.stat__delta--down { color: var(--cyan); }
+.stat__delta--up {
+  color: var(--orange-text);
+}
+.stat__delta--down {
+  color: var(--cyan);
+}
 
 .stat--wide {
   grid-column: span 2;
@@ -921,7 +981,9 @@
   min-height: 3px;
   background: rgba(88, 199, 224, 0.45);
   border-radius: 2px 2px 0 0;
-  transition: background var(--t-fast) var(--ease), height var(--t-med) var(--ease);
+  transition:
+    background var(--t-fast) var(--ease),
+    height var(--t-med) var(--ease);
 }
 
 .weekstrip__day:hover .weekstrip__bar {
@@ -1027,10 +1089,22 @@
   border: 1px solid rgba(88, 199, 224, 0.3);
 }
 
-.legend__swatch--good { background: rgba(111, 207, 151, 0.45); height: 8px; }
-.legend__swatch--warn { background: rgba(224, 169, 74, 0.5); height: 8px; }
-.legend__swatch--risk { background: rgba(239, 91, 91, 0.5); height: 8px; }
-.legend__swatch--low { background: rgba(78, 127, 166, 0.5); height: 8px; }
+.legend__swatch--good {
+  background: rgba(111, 207, 151, 0.45);
+  height: 8px;
+}
+.legend__swatch--warn {
+  background: rgba(224, 169, 74, 0.5);
+  height: 8px;
+}
+.legend__swatch--risk {
+  background: rgba(239, 91, 91, 0.5);
+  height: 8px;
+}
+.legend__swatch--low {
+  background: rgba(78, 127, 166, 0.5);
+  height: 8px;
+}
 
 .chart-empty {
   display: flex;
@@ -1114,7 +1188,9 @@
   border-radius: 1px;
   min-width: 2px;
   cursor: pointer;
-  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  transition:
+    opacity var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 
 span.zonestrip__seg {
@@ -1345,12 +1421,25 @@ button.zonestrip__seg:hover {
   color: var(--muted);
 }
 
-.type-icon--easy { color: var(--cyan) !important; opacity: 0.85; }
-.type-icon--long { color: var(--cyan) !important; }
-.type-icon--tempo { color: var(--orange) !important; }
-.type-icon--interval { color: var(--orange) !important; }
-.type-icon--race { color: var(--amber) !important; }
-.type-icon--other { color: var(--muted) !important; }
+.type-icon--easy {
+  color: var(--cyan) !important;
+  opacity: 0.85;
+}
+.type-icon--long {
+  color: var(--cyan) !important;
+}
+.type-icon--tempo {
+  color: var(--orange) !important;
+}
+.type-icon--interval {
+  color: var(--orange) !important;
+}
+.type-icon--race {
+  color: var(--amber) !important;
+}
+.type-icon--other {
+  color: var(--muted) !important;
+}
 
 .row-link {
   cursor: pointer;
@@ -1434,10 +1523,15 @@ button.zonestrip__seg:hover {
   font-size: 13px;
   color: var(--ink-soft);
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
     linear-gradient(135deg, var(--muted) 50%, transparent 50%);
-  background-position: calc(100% - 14px) 15px, calc(100% - 9px) 15px;
-  background-size: 5px 5px, 5px 5px;
+  background-position:
+    calc(100% - 14px) 15px,
+    calc(100% - 9px) 15px;
+  background-size:
+    5px 5px,
+    5px 5px;
   background-repeat: no-repeat;
 }
 
@@ -1524,7 +1618,9 @@ button.zonestrip__seg:hover {
   font-size: 12.5px;
   color: var(--muted);
   border-right: 1px solid var(--line-soft);
-  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
   white-space: nowrap;
 }
 
@@ -1556,7 +1652,9 @@ button.zonestrip__seg:hover {
   letter-spacing: 0.04em;
   color: var(--muted);
   border-bottom: 2px solid transparent;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
 .model-switch button:hover {
@@ -1623,7 +1721,9 @@ button.zonestrip__seg:hover {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
 .checkbox svg {
@@ -2031,7 +2131,9 @@ button.zonestrip__seg:hover {
   padding: 5px 10px;
   color: var(--muted);
   border-left: 1px solid var(--line);
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
 .toc a:hover {
@@ -2169,8 +2271,12 @@ button.zonestrip__seg:hover {
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .drawer {
@@ -2188,8 +2294,14 @@ button.zonestrip__seg:hover {
 }
 
 @keyframes slide-in {
-  from { transform: translateX(24px); opacity: 0.4; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: translateX(24px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .drawer__head {
@@ -2242,8 +2354,14 @@ button.zonestrip__seg:hover {
 }
 
 @keyframes pop-in {
-  from { transform: translateY(8px) scale(0.99); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: translateY(8px) scale(0.99);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .modal__head {
@@ -2292,7 +2410,9 @@ button.zonestrip__seg:hover {
   justify-content: center;
   border-radius: var(--r-sm);
   color: var(--muted);
-  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
 }
 
 .icon-btn svg {
@@ -2419,8 +2539,14 @@ button.zonestrip__seg:hover {
 }
 
 @keyframes toast-in {
-  from { transform: translateY(6px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 .toast svg {
@@ -2431,12 +2557,24 @@ button.zonestrip__seg:hover {
   color: var(--cyan);
 }
 
-.toast--success { border-left-color: var(--green); }
-.toast--success svg { color: var(--green); }
-.toast--warn { border-left-color: var(--amber); }
-.toast--warn svg { color: var(--amber); }
-.toast--error { border-left-color: var(--red-text); }
-.toast--error svg { color: var(--red-text); }
+.toast--success {
+  border-left-color: var(--green);
+}
+.toast--success svg {
+  color: var(--green);
+}
+.toast--warn {
+  border-left-color: var(--amber);
+}
+.toast--warn svg {
+  color: var(--amber);
+}
+.toast--error {
+  border-left-color: var(--red-text);
+}
+.toast--error svg {
+  color: var(--red-text);
+}
 
 /* ---------- 空态与拖拽导入 ---------- */
 .drop {
@@ -2445,7 +2583,9 @@ button.zonestrip__seg:hover {
   padding: var(--s6) var(--s5);
   text-align: center;
   background: rgba(26, 38, 52, 0.4);
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
 }
 
 .drop.is-over {
@@ -2657,7 +2797,9 @@ button.zonestrip__seg:hover {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2702,7 +2844,9 @@ button.zonestrip__seg:hover {
   font-size: 14px;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
 }
 
 .tabs__tab svg {
@@ -2766,7 +2910,10 @@ button.zonestrip__seg:hover {
   color: var(--muted);
   text-align: left;
   cursor: pointer;
-  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .tree__node > svg {
@@ -2835,7 +2982,10 @@ button.zonestrip__seg:hover {
   line-height: 1.4;
   text-align: left;
   cursor: pointer;
-  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .tree__leaf::before {
@@ -3468,12 +3618,9 @@ button.zonestrip__seg:hover {
   .brand__latin {
     display: none;
   }
-  .topbar__actions .btn span {
-    display: none;
-  }
   .topbar__actions .btn {
-    width: 36px;
-    padding: 0;
+    width: auto;
+    padding: 0 10px;
   }
   .field-row {
     grid-template-columns: 1fr;
@@ -3486,6 +3633,9 @@ button.zonestrip__seg:hover {
   }
   .hide-xs {
     display: none;
+  }
+  .show-xs {
+    display: inline;
   }
 }
 
@@ -3685,7 +3835,10 @@ button.zonestrip__seg:hover {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 12px;
-  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease);
 }
 
 .rpe-picker__btn:hover,
@@ -3910,5 +4063,24 @@ button.zonestrip__seg:hover {
   .pager__btn {
     width: 44px;
     height: 44px;
+  }
+}
+
+/* 仅供屏幕阅读器的文本；表头等视觉上留空但需要名称 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 521px) {
+  .show-xs {
+    display: none;
   }
 }

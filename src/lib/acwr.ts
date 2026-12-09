@@ -112,7 +112,11 @@ export function acwrSeries(loads: number[], bootstrapIters = BOOTSTRAP_ITERS): A
  * 28 天窗口有放回重采样，返回比值区间。
  * 窗口总和为 0（长期休息）时返回 null，不伪造区间。
  */
-export function bootstrapBand(window: number[], acuteLoad: number, iters = BOOTSTRAP_ITERS): [number, number] | null {
+export function bootstrapBand(
+  window: number[],
+  acuteLoad: number,
+  iters = BOOTSTRAP_ITERS,
+): [number, number] | null {
   const n = window.length
   if (n === 0) return null
   const total = window.reduce((a, b) => a + b, 0)

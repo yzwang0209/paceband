@@ -14,8 +14,7 @@ export interface WorkerRequest {
 }
 
 export type WorkerResponse =
-  | { id: number; ok: true; drafts: unknown[]; errors: string[] }
-  | { id: number; ok: false; error: string }
+  { id: number; ok: true; drafts: unknown[]; errors: string[] } | { id: number; ok: false; error: string }
 
 function decodeText(buffer: ArrayBuffer): string {
   const utf8 = new TextDecoder('utf-8', { fatal: false }).decode(buffer)

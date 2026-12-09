@@ -94,7 +94,11 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
       if (top.length > 1) {
         const topPath = `M${top.join('L')}`
         const bottomPath = `M${[...bottom].reverse().join('L')}`
-        segs.push({ area: `${topPath}L${[...bottom].reverse().join('L')}Z`, top: topPath, bottom: bottomPath })
+        segs.push({
+          area: `${topPath}L${[...bottom].reverse().join('L')}Z`,
+          top: topPath,
+          bottom: bottomPath,
+        })
       }
       start = -1
     }
@@ -133,7 +137,8 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
         lastMonth = month
         return
       }
-      if (monday && (!sparse || weekIndex % 2 === 0)) raw.push({ i, label: fmtDayShort(d.date), major: monthChanged })
+      if (monday && (!sparse || weekIndex % 2 === 0))
+        raw.push({ i, label: fmtDayShort(d.date), major: monthChanged })
       lastMonth = month
     })
     const minGap = compact ? 44 : 30
@@ -202,10 +207,38 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
       >
         <svg viewBox={`0 0 ${w} ${height}`} height={height} aria-hidden>
           {/* 语义区间底：极低透明度，避免压过数据 */}
-          <rect x={PAD.l} y={y(0.8)} width={innerW} height={Math.max(0, y(0) - y(0.8))} fill="var(--zone-low)" opacity="0.1" />
-          <rect x={PAD.l} y={y(1.3)} width={innerW} height={Math.max(0, y(0.8) - y(1.3))} fill="var(--green)" opacity="0.11" />
-          <rect x={PAD.l} y={y(1.5)} width={innerW} height={Math.max(0, y(1.3) - y(1.5))} fill="var(--amber)" opacity="0.13" />
-          <rect x={PAD.l} y={PAD.t} width={innerW} height={Math.max(0, y(1.5) - PAD.t)} fill="var(--red)" opacity="0.1" />
+          <rect
+            x={PAD.l}
+            y={y(0.8)}
+            width={innerW}
+            height={Math.max(0, y(0) - y(0.8))}
+            fill="var(--zone-low)"
+            opacity="0.1"
+          />
+          <rect
+            x={PAD.l}
+            y={y(1.3)}
+            width={innerW}
+            height={Math.max(0, y(0.8) - y(1.3))}
+            fill="var(--green)"
+            opacity="0.11"
+          />
+          <rect
+            x={PAD.l}
+            y={y(1.5)}
+            width={innerW}
+            height={Math.max(0, y(1.3) - y(1.5))}
+            fill="var(--amber)"
+            opacity="0.13"
+          />
+          <rect
+            x={PAD.l}
+            y={PAD.t}
+            width={innerW}
+            height={Math.max(0, y(1.5) - PAD.t)}
+            fill="var(--red)"
+            opacity="0.1"
+          />
 
           <g strokeDasharray="4 4" strokeWidth="1">
             <line x1={PAD.l} x2={w - PAD.r} y1={y(0.8)} y2={y(0.8)} stroke="var(--green)" opacity="0.32" />
@@ -225,7 +258,14 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
                 strokeWidth="1"
                 strokeDasharray={v === 1 ? '0' : '1 4'}
               />
-              <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
+              <text
+                x={PAD.l - 8}
+                y={y(v) + 3.5}
+                textAnchor="end"
+                fill="var(--muted-2)"
+                fontSize="12"
+                fontFamily="var(--font-mono)"
+              >
                 {v.toFixed(1)}
               </text>
             </g>
@@ -235,8 +275,20 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
           {bands.map((b, i) => (
             <g key={i}>
               <path d={b.area} fill="rgba(232,238,244,0.028)" />
-              <path d={b.top} fill="none" stroke="rgba(232,238,244,0.3)" strokeWidth="1" strokeDasharray="2 3" />
-              <path d={b.bottom} fill="none" stroke="rgba(232,238,244,0.22)" strokeWidth="1" strokeDasharray="2 3" />
+              <path
+                d={b.top}
+                fill="none"
+                stroke="rgba(232,238,244,0.3)"
+                strokeWidth="1"
+                strokeDasharray="2 3"
+              />
+              <path
+                d={b.bottom}
+                fill="none"
+                stroke="rgba(232,238,244,0.22)"
+                strokeWidth="1"
+                strokeDasharray="2 3"
+              />
             </g>
           ))}
 
@@ -264,18 +316,38 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
           {/* 当前点 */}
           {lastIdx >= 0 ? (
             <>
-              <circle cx={x(lastIdx)} cy={y(data[lastIdx]!.acwrEwma!)} r="8" fill="none" stroke="var(--cyan)" strokeWidth="1" opacity="0.35" />
+              <circle
+                cx={x(lastIdx)}
+                cy={y(data[lastIdx]!.acwrEwma!)}
+                r="8"
+                fill="none"
+                stroke="var(--cyan)"
+                strokeWidth="1"
+                opacity="0.35"
+              />
               <circle cx={x(lastIdx)} cy={y(data[lastIdx]!.acwrEwma!)} r="3.6" fill="var(--cyan)" />
             </>
           ) : null}
 
           {/* X 轴 */}
-          <line x1={PAD.l} x2={w - PAD.r} y1={PAD.t + innerH} y2={PAD.t + innerH} stroke="var(--line-strong)" />
+          <line
+            x1={PAD.l}
+            x2={w - PAD.r}
+            y1={PAD.t + innerH}
+            y2={PAD.t + innerH}
+            stroke="var(--line-strong)"
+          />
           {xTicks.map((t) => {
             const anchor = t.i === 0 ? 'start' : t.i === data.length - 1 ? 'end' : 'middle'
             return (
               <g key={t.i}>
-                <line x1={x(t.i)} x2={x(t.i)} y1={PAD.t + innerH} y2={PAD.t + innerH + 4} stroke="var(--line-strong)" />
+                <line
+                  x1={x(t.i)}
+                  x2={x(t.i)}
+                  y1={PAD.t + innerH}
+                  y2={PAD.t + innerH + 4}
+                  stroke="var(--line-strong)"
+                />
                 <text
                   x={x(t.i)}
                   y={PAD.t + innerH + 17}
@@ -293,7 +365,15 @@ export function AcwrChart({ days, windowDays = 84 }: Props) {
 
           {/* hover 竖线 */}
           {hover !== null && hovered ? (
-            <line x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={PAD.t + innerH} stroke="var(--ink)" strokeWidth="1" opacity="0.32" />
+            <line
+              x1={x(hover)}
+              x2={x(hover)}
+              y1={PAD.t}
+              y2={PAD.t + innerH}
+              stroke="var(--ink)"
+              strokeWidth="1"
+              opacity="0.32"
+            />
           ) : null}
 
           <rect

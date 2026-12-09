@@ -52,8 +52,16 @@ export const GUIDE_ROOTS: Root[] = [
     label: '手机 App',
     hint: 'Strava / 悦跑圈 / Keep / Nike',
     leaves: [
-      { path: 'app-web', label: '有网页版（Strava / 悦跑圈）→ 导出 GPX', badge: { text: '次选', tone: 'cyan' } },
-      { path: 'app-manual', label: '没有导出（Keep / Nike）→ 手工记一笔', badge: { text: '兜底', tone: 'warn' } },
+      {
+        path: 'app-web',
+        label: '有网页版（Strava / 悦跑圈）→ 导出 GPX',
+        badge: { text: '次选', tone: 'cyan' },
+      },
+      {
+        path: 'app-manual',
+        label: '没有导出（Keep / Nike）→ 手工记一笔',
+        badge: { text: '兜底', tone: 'warn' },
+      },
     ],
   },
   {
@@ -103,11 +111,7 @@ const DETAIL: Record<GuidePath, Detail> = {
   'app-web': {
     title: '手机 App（有网页版）：导出 GPX / TCX',
     lead: 'GPX 是轨迹文件，通常不含心率；有 TCX 时优先 TCX，它一般带距离与时间。原记录如果有心率带，导出时优先找 FIT。',
-    steps: [
-      '电脑打开 strava.com，登录后进入「我的活动」',
-      '打开要导入的那次跑步',
-      '右侧「⋯」→「导出 GPX」',
-    ],
+    steps: ['电脑打开 strava.com，登录后进入「我的活动」', '打开要导入的那次跑步', '右侧「⋯」→「导出 GPX」'],
     brands: [
       { text: 'Strava', state: 'ok' },
       { text: '悦跑圈', state: 'todo' },
@@ -134,7 +138,11 @@ const DETAIL: Record<GuidePath, Detail> = {
   none: {
     title: '还没有记录：先看示例',
     lead: '载入 12 周合成数据，30 秒看完整个分析流程，再决定要不要导入自己的记录。',
-    steps: ['点下面的按钮载入示例', '看「今日」的结论与 ACWR 曲线', '顶栏「清除示例」可随时清空，不会和你的数据混在一起'],
+    steps: [
+      '点下面的按钮载入示例',
+      '看「今日」的结论与 ACWR 曲线',
+      '顶栏「清除示例」可随时清空，不会和你的数据混在一起',
+    ],
     note: '示例数据只存在这台设备的浏览器里，不上传、也不需要账号。',
     cta: { label: '载入示例数据（12 周）', icon: Sparkles, action: 'demo' },
   },
@@ -182,7 +190,10 @@ export function ImportGuide({
             const active = root.leaves.some((l) => l.path === path)
             const RootIcon = root.icon
             return (
-              <div className={`tree__row ${root.leaves.length > 1 ? 'tree__row--branch' : ''}`} key={root.label}>
+              <div
+                className={`tree__row ${root.leaves.length > 1 ? 'tree__row--branch' : ''}`}
+                key={root.label}
+              >
                 <button
                   type="button"
                   className={`tree__node ${active ? 'is-active' : ''}`}
@@ -302,7 +313,12 @@ export function GuideMini({ onPick }: { onPick: (p: GuidePath) => void }) {
             </button>
             <div className={`tree__leafs ${root.leaves.length > 1 ? 'tree__leafs--branch' : ''}`}>
               {root.leaves.map((leaf) => (
-                <button type="button" className="tree__leaf tree__leaf--mini" key={leaf.path} onClick={() => onPick(leaf.path)}>
+                <button
+                  type="button"
+                  className="tree__leaf tree__leaf--mini"
+                  key={leaf.path}
+                  onClick={() => onPick(leaf.path)}
+                >
                   <span className="tree__leaf-text">{GUIDE_SHORT[leaf.path]}</span>
                   <ArrowRight aria-hidden />
                 </button>

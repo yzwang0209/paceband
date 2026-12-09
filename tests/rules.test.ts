@@ -221,7 +221,8 @@ describe('有氧解耦', () => {
 describe('分段', () => {
   it('恒定 3 m/s 跑 30 分钟得到 5.4 km、每公里 333 秒', () => {
     const samples = []
-    for (let i = 0; i <= 1800; i += 10) samples.push({ t: i, hr: 150, speed: 3, cadence: 176, altitude: null })
+    for (let i = 0; i <= 1800; i += 10)
+      samples.push({ t: i, hr: 150, speed: 3, cadence: 176, altitude: null })
     const w = seWorkout({ samples, distanceKm: 5.4, durationMin: 30 })
     const res = buildSplits(w)!
     expect(res.method).toBe('samples')

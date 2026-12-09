@@ -72,7 +72,12 @@ function buildFit() {
     enc.writeMessage(
       20,
       [
-        { number: 253, size: 4, baseType: FitBaseType.Uint32, value: FitEncoder.toFitTimestamp(new Date(start.getTime() + t * 1000)) },
+        {
+          number: 253,
+          size: 4,
+          baseType: FitBaseType.Uint32,
+          value: FitEncoder.toFitTimestamp(new Date(start.getTime() + t * 1000)),
+        },
         { number: 3, size: 1, baseType: FitBaseType.Uint8, value: hr },
         { number: 4, size: 1, baseType: FitBaseType.Uint8, value: Math.round(176 + (rand() - 0.5) * 4) },
         { number: 5, size: 4, baseType: FitBaseType.Uint32, value: Math.round(distance * 100) },
@@ -187,6 +192,8 @@ writeFileSync(resolve(outDir, 'route-only.gpx'), buildGpx(), 'utf8')
 writeFileSync(resolve(outDir, 'week-4-runs.csv'), buildCsv(), 'utf8')
 
 console.log('已生成示例文件：')
-console.log(`  watch-original.fit    ${fit.bytes.length} bytes · ${fit.distanceKm} km · ${fit.durationSec / 60} min`)
+console.log(
+  `  watch-original.fit    ${fit.bytes.length} bytes · ${fit.distanceKm} km · ${fit.durationSec / 60} min`,
+)
 console.log('  route-only.gpx       21.1 km · 122 min · 无心率（演示 GPX 缺心率）')
 console.log('  week-4-runs.csv      4 行 · 其中 1 行无心率')

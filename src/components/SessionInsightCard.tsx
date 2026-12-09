@@ -11,7 +11,13 @@ import { useUI } from '../lib/ui'
 import { SourceBadge, TypeLabel } from './primitives'
 import { RpePicker } from './RpePicker'
 
-export function SessionInsightCard({ analysis, navigate }: { analysis: Analysis; navigate: (r: Route) => void }) {
+export function SessionInsightCard({
+  analysis,
+  navigate,
+}: {
+  analysis: Analysis
+  navigate: (r: Route) => void
+}) {
   const insight = buildSessionInsight(analysis)
   const openImport = useUI((s) => s.openImport)
   const [editingRpe, setEditingRpe] = useState(false)
@@ -92,7 +98,13 @@ export function SessionInsightCard({ analysis, navigate }: { analysis: Analysis;
           </div>
           <div className="session-stat__value">{fmtLoad(a.load)}</div>
           <div className="session-stat__note">
-            {a.loadBasis === 'hr' ? '心率计算' : a.loadBasis === 'rpe' ? 'RPE 估算' : a.loadBasis === 'pace' ? '配速估算' : '不可用'}
+            {a.loadBasis === 'hr'
+              ? '心率计算'
+              : a.loadBasis === 'rpe'
+                ? 'RPE 估算'
+                : a.loadBasis === 'pace'
+                  ? '配速估算'
+                  : '不可用'}
           </div>
         </div>
       </div>
@@ -102,9 +114,7 @@ export function SessionInsightCard({ analysis, navigate }: { analysis: Analysis;
         {insight.detail}
       </p>
       {insight.pacing ? <p className="session-pacing">{insight.pacing}</p> : null}
-      {insight.needsDistance ? (
-        <p className="session-pacing">这条记录没有距离，无法算配速与分段。</p>
-      ) : null}
+      {insight.needsDistance ? <p className="session-pacing">这条记录没有距离，无法算配速与分段。</p> : null}
 
       {insight.needsRpe || editingRpe ? (
         <RpePicker workout={w} onSelect={() => setEditingRpe(false)} />
@@ -121,9 +131,7 @@ export function SessionInsightCard({ analysis, navigate }: { analysis: Analysis;
       <div className="unlock">
         <div className="unlock__head">
           <span className="label">数据解锁</span>
-          <span className="unlock__meta">
-            已记录 {insight.unlock.days} 天 · 慢性负荷窗口 28 天
-          </span>
+          <span className="unlock__meta">已记录 {insight.unlock.days} 天 · 慢性负荷窗口 28 天</span>
         </div>
         <div className="unlock__bar" aria-hidden>
           <i style={{ width: `${progress}%` }} />

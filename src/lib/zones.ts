@@ -105,7 +105,10 @@ export function zoneTotal5(z: ZoneMinutes): number {
  * - 心率取两端均值，缺一端时用另一端（最多外推一个间隔）；
  * - 该函数只返回「有心率覆盖」的时间，未覆盖部分由 load.ts 按平均强度补齐。
  */
-export function zoneMinutesFromSamples(w: Workout, athlete: Athlete): { zones: ZoneMinutes; coveredMin: number; avgPct: number | null } {
+export function zoneMinutesFromSamples(
+  w: Workout,
+  athlete: Athlete,
+): { zones: ZoneMinutes; coveredMin: number; avgPct: number | null } {
   const zones = emptyZones()
   const samples = w.samples ?? []
   let coveredSec = 0

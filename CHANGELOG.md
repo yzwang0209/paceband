@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.2.4 — 2026-12-09
+
+### Fixed
+
+- **Load page estimated share**: the three-model table now includes `paceShare` in its gate. With more than 50% of load coming from pace estimation, it shows the ACWR as reference, marks every model “数据不足”, and never claims “结论一致” — matching Today.
+- **Duplicate detection**: `isDuplicate` now compares `startAt` when both records have one. Two same-day sessions with identical duration/distance no longer collapse into one; exports of the same activity still dedupe within 20 minutes.
+
+### Changed
+
+- **Mobile import**: the top-bar button keeps the visible label “导入” at ≤520px instead of becoming an icon-only button.
+- **Accessibility**: the compact table’s empty header now has screen-reader text instead of only `aria-label` (axe minor cleared).
+- **Formatting**: repository formatted with Prettier; `format:check` now runs in CI.
+- Added tests for About, RpePicker and SettingsDrawer; duplicate rules; Garmin-style GPX, TCX without `Lap@StartTime`, and invalid FIT input.
+
 ## 1.2.3 — 2026-12-09
 
 ### Fixed

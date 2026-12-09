@@ -109,7 +109,8 @@ export async function parseFit(buffer: ArrayBuffer): Promise<FitParseResult> {
       built.push({
         t: Math.round(t * 10) / 10,
         hr: typeof r.heart_rate === 'number' ? Math.round(r.heart_rate) : null,
-        speed: typeof speed === 'number' && speed >= 0 && speed <= 12.5 ? Math.round(speed * 1000) / 1000 : null,
+        speed:
+          typeof speed === 'number' && speed >= 0 && speed <= 12.5 ? Math.round(speed * 1000) / 1000 : null,
         cadence: typeof r.cadence === 'number' ? Math.round(r.cadence) : null,
         altitude:
           typeof altitude === 'number' && altitude >= -500 && altitude <= 9000
@@ -182,7 +183,8 @@ export async function parseFit(buffer: ArrayBuffer): Promise<FitParseResult> {
     note: null,
     warnings,
     rpe: null,
-    elevationGainM: typeof session?.total_ascent === 'number' && session.total_ascent >= 0 ? session.total_ascent : null,
+    elevationGainM:
+      typeof session?.total_ascent === 'number' && session.total_ascent >= 0 ? session.total_ascent : null,
   }
 
   return { drafts: [draft], errors: [] }

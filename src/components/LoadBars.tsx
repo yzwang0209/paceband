@@ -45,7 +45,14 @@ export function LoadBars({ weeks, height = HEIGHT }: { weeks: WeekPoint[]; heigh
         {ticks.map((v) => (
           <g key={v}>
             <line x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeDasharray="1 4" />
-            <text x={PAD.l - 8} y={y(v) + 3.5} textAnchor="end" fill="var(--muted-2)" fontSize="12" fontFamily="var(--font-mono)">
+            <text
+              x={PAD.l - 8}
+              y={y(v) + 3.5}
+              textAnchor="end"
+              fill="var(--muted-2)"
+              fontSize="12"
+              fontFamily="var(--font-mono)"
+            >
               {v}
             </text>
           </g>
@@ -86,7 +93,9 @@ export function LoadBars({ weeks, height = HEIGHT }: { weeks: WeekPoint[]; heigh
                   opacity="0.9"
                 />
               ) : null}
-              {danger ? <rect x={cx - barW / 2} y={top - 2} width={barW} height="2" fill="var(--red)" rx="1" /> : null}
+              {danger ? (
+                <rect x={cx - barW / 2} y={top - 2} width={barW} height="2" fill="var(--red)" rx="1" />
+              ) : null}
               {i % showEvery === 0 ? (
                 <text
                   x={cx}

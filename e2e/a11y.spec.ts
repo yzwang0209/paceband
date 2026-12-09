@@ -17,7 +17,10 @@ async function audit(page: Page, where: string) {
 
 async function loadDemo(page: Page) {
   await page.goto('/')
-  await page.getByRole('button', { name: /先看示例/ }).first().click()
+  await page
+    .getByRole('button', { name: /先看示例/ })
+    .first()
+    .click()
   await expect(page.locator('.demo-bar')).toBeVisible()
   await expect(page.locator('.decision__verb')).toBeVisible({ timeout: 30_000 })
 }

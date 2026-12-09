@@ -43,7 +43,11 @@ export function validateAthlete(a: Athlete): Issue[] {
     issues.push({ field: 'hrRest', level: 'error', message: `静息心率需在 ${restLo}–${restHi} bpm 之间` })
   }
   if (a.hrMax - a.hrRest < 40) {
-    issues.push({ field: 'hrRest', level: 'error', message: '最大心率与静息心率之差需 ≥ 40 bpm，否则区间无意义' })
+    issues.push({
+      field: 'hrRest',
+      level: 'error',
+      message: '最大心率与静息心率之差需 ≥ 40 bpm，否则区间无意义',
+    })
   }
   if (a.weightKg !== null) {
     const [wLo, wHi] = LIMITS.weightKg
@@ -54,7 +58,11 @@ export function validateAthlete(a: Athlete): Issue[] {
   if (typeof a.thresholdPaceSecPerKm === 'number' && Number.isFinite(a.thresholdPaceSecPerKm)) {
     const [pLo, pHi] = LIMITS.thresholdPaceSecPerKm
     if (a.thresholdPaceSecPerKm < pLo || a.thresholdPaceSecPerKm > pHi) {
-      issues.push({ field: 'thresholdPaceSecPerKm', level: 'error', message: '阈值配速需在 2:30–15:00 /km 之间' })
+      issues.push({
+        field: 'thresholdPaceSecPerKm',
+        level: 'error',
+        message: '阈值配速需在 2:30–15:00 /km 之间',
+      })
     }
   }
   return issues
@@ -127,7 +135,11 @@ export function validateWorkout(w: Workout, athlete?: Athlete): Issue[] {
     } else if (w.distanceKm !== null && w.distanceKm > 0.5) {
       const grade = w.elevationGainM / (w.distanceKm * 1000)
       if (grade > 0.3) {
-        issues.push({ field: 'elevationGainM', level: 'warn', message: '爬升与距离的比例偏高（平均坡度 >30%），请确认单位是米' })
+        issues.push({
+          field: 'elevationGainM',
+          level: 'warn',
+          message: '爬升与距离的比例偏高（平均坡度 >30%），请确认单位是米',
+        })
       }
     }
   }
@@ -155,7 +167,8 @@ export function validateWorkout(w: Workout, athlete?: Athlete): Issue[] {
         if (!Number.isFinite(s.t) || s.t < 0 || s.t < prev) badT++
         prev = s.t
         if (s.hr !== null && (!Number.isFinite(s.hr) || s.hr < 20 || s.hr > 250)) badHr++
-        if (s.speed !== null && (!Number.isFinite(s.speed) || s.speed < 0 || s.speed > LIMITS.speed[1])) badSpeed++
+        if (s.speed !== null && (!Number.isFinite(s.speed) || s.speed < 0 || s.speed > LIMITS.speed[1]))
+          badSpeed++
         if (
           s.altitude !== null &&
           (!Number.isFinite(s.altitude) || s.altitude < LIMITS.altitude[0] || s.altitude > LIMITS.altitude[1])
@@ -163,10 +176,26 @@ export function validateWorkout(w: Workout, athlete?: Athlete): Issue[] {
           badAlt++
         }
       }
-      if (badT > 0) issues.push({ field: 'samples', level: 'error', message: `采样时间戳有 ${badT} 处乱序或负数` })
-      if (badHr > 0) issues.push({ field: 'samples', level: 'warn', message: `${badHr} 个心率采样点超出 20–250 bpm，已忽略` })
-      if (badSpeed > 0) issues.push({ field: 'samples', level: 'warn', message: `${badSpeed} 个速度采样点异常（>45 km/h），已忽略` })
-      if (badAlt > 0) issues.push({ field: 'samples', level: 'warn', message: `${badAlt} 个海拔采样点超出 -500–9000 m，已忽略` })
+      if (badT > 0)
+        issues.push({ field: 'samples', level: 'error', message: `采样时间戳有 ${badT} 处乱序或负数` })
+      if (badHr > 0)
+        issues.push({
+          field: 'samples',
+          level: 'warn',
+          message: `${badHr} 个心率采样点超出 20–250 bpm，已忽略`,
+        })
+      if (badSpeed > 0)
+        issues.push({
+          field: 'samples',
+          level: 'warn',
+          message: `${badSpeed} 个速度采样点异常（>45 km/h），已忽略`,
+        })
+      if (badAlt > 0)
+        issues.push({
+          field: 'samples',
+          level: 'warn',
+          message: `${badAlt} 个海拔采样点超出 -500–9000 m，已忽略`,
+        })
       const span = w.samples[w.samples.length - 1]!.t / 60
       if (span > w.durationMin + 5) {
         issues.push({ field: 'samples', level: 'warn', message: '采样跨度超过记录时长，可能包含暂停时间' })
