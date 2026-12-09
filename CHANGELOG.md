@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.3 — 2026-12-09
+
+### Fixed
+
+- **Unlock progress**: the first-run card counted calendar span as “已记录 N 天”. A single 85-day-old workout showed “已记录 85 天” with every milestone unlocked. Progress now uses observed training days, matching the baseline gate.
+- **Baseline progress copy**: Today now says “再记录 N 天（有训练）” instead of counting empty calendar days.
+
+### Changed
+
+- **Coverage scope**: `components` and `pages` are now measured, with layered thresholds (lib 88% lines, pages 65%, components 60%) instead of one global number that hid untested UI.
+- Added component/page tests for Today, Records, Load, Workout, ImportDialog, DecisionCard and SessionInsightCard; E2E also covers records pagination.
+
 ## 1.2.2 — 2026-12-09
 
 ### Fixed

@@ -21,6 +21,7 @@ export interface SessionInsight {
   needsRpe: boolean
   needsDistance: boolean
   unlock: {
+    /** 有训练记录的天数 */
     days: number
     to7: number
     to21: number
@@ -67,7 +68,9 @@ export function buildSessionInsight(analysis: Analysis): SessionInsight | null {
     }
   }
 
-  const days = analysis.coverage.historyDays
+  // 「已记录 N 天」必须是有记录的天数，不是日历跨度：
+  // 一条 85 天前的记录不应显示「已记录 85 天」并把里程碑全部点亮。
+  const days = analysis.coverage.observedDays
   return {
     latest,
     headline,

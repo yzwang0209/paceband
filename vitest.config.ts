@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     environment: 'node',
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
@@ -32,12 +32,33 @@ export default defineConfig({
         'src/lib/parse/gpx.ts',
         'src/lib/parse/tcx.ts',
         'src/lib/parse/normalize.ts',
+        'src/components/**/*.tsx',
+        'src/pages/**/*.tsx',
       ],
+      // 分层门槛：纯逻辑保持高要求，UI 层用独立下限，避免用总数掩盖某一层没测
       thresholds: {
-        statements: 85,
-        branches: 70,
-        functions: 75,
-        lines: 85,
+        statements: 70,
+        branches: 65,
+        functions: 55,
+        lines: 70,
+        'src/lib/**': {
+          statements: 88,
+          branches: 75,
+          functions: 82,
+          lines: 88,
+        },
+        'src/components/**': {
+          statements: 60,
+          branches: 60,
+          functions: 35,
+          lines: 60,
+        },
+        'src/pages/**': {
+          statements: 65,
+          branches: 60,
+          functions: 20,
+          lines: 65,
+        },
       },
     },
   },

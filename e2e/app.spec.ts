@@ -64,6 +64,21 @@ test.describe('核心流程', () => {
     await expect(models.locator('tbody tr td:nth-child(4)')).toHaveText(['数据不足', '数据不足', '数据不足'])
   })
 
+  test('记录页每页 20 条，翻页后内容变化', async ({ page }) => {
+    await page.goto('/')
+    await loadDemo(page)
+    await page.getByRole('link', { name: '记录' }).click()
+
+    await expect(page.locator('.pager__label')).toHaveText('1 / 3')
+    await expect(page.locator('.record-card')).toHaveCount(20)
+    await page.getByRole('button', { name: '下一页' }).click()
+    await expect(page.locator('.pager__label')).toHaveText('2 / 3')
+    await expect(page.locator('.record-card')).toHaveCount(20)
+    await expect(page.getByRole('button', { name: '下一页' })).toBeEnabled()
+    await page.getByRole('button', { name: '上一页' }).click()
+    await expect(page.locator('.pager__label')).toHaveText('1 / 3')
+  })
+
   test('导入弹窗焦点被困在内部，关闭后回到触发按钮', async ({ page }) => {
     await page.goto('/')
     const trigger = await openImport(page)

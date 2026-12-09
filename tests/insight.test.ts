@@ -104,4 +104,15 @@ describe('单次训练解读', () => {
     expect(insight.needsDistance).toBe(true)
     expect(insight.detail).toContain('没有可用负荷')
   })
+
+  it('解锁进度按有记录的天数算，不按日历跨度', () => {
+    // 一条 85 天前的记录：跨度很大，但只练过 1 天
+    const a = buildAnalysis([run({ date: '2026-09-15' })], ATHLETE, 'banister', '2026-12-08')
+    const insight = buildSessionInsight(a)!
+    expect(a.coverage.historyDays).toBeGreaterThan(80)
+    expect(insight.unlock.days).toBe(1)
+    expect(insight.unlock.to7).toBe(6)
+    expect(insight.unlock.to21).toBe(20)
+    expect(insight.unlock.to28).toBe(27)
+  })
 })

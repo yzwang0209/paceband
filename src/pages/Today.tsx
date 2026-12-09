@@ -103,7 +103,7 @@ export function TodayPage({
               <p className="field__hint" style={{ marginTop: 10 }}>
                 {coveredDays < 8
                   ? `近 28 天只有 ${coveredDays} 天记录；先补到每周 2–3 次，再等基线。`
-                  : `近 28 天有 ${coveredDays} 天记录；再积累 ${Math.max(0, MIN_DAYS_FOR_ACWR - analysis.coverage.historyDays)} 天就能算急性/慢性比。`}
+                  : `近 28 天有 ${coveredDays} 天记录；再记录 ${Math.max(0, MIN_DAYS_FOR_ACWR - analysis.coverage.observedDays)} 天（有训练）就能算急性/慢性比。`}
               </p>
 
               <div className="card__foot">

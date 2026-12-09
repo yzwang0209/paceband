@@ -87,7 +87,7 @@ npm run build
 npm run preview     # http://localhost:4173
 ```
 
-其他命令：`npm test`（146 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run test:coverage`（逻辑/解析器覆盖率门槛）、`npm run test:e2e`（Playwright，含 axe 可访问性扫描）、`npm run lint`（ESLint）、`npm run format`（Prettier）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
+其他命令：`npm test`（165 个公开测试 + 7 个本地真机夹具，夹具缺失时自动跳过）、`npm run test:coverage`（分层门槛：逻辑 88%，页面 65%，组件 60%）、`npm run test:e2e`（Playwright，含 axe 可访问性扫描）、`npm run lint`（ESLint）、`npm run format`（Prettier）、`npm run check:contrast`（对比度门槛）、`npm run samples`（重新生成示例文件）。
 
 **启动不顺利**：
 
@@ -186,7 +186,7 @@ paceband/
 │  ├─ pages/             # 今日 / 负荷 / 单次 / 记录 / 说明
 │  └─ styles/            # tokens / base / app
 ├─ public/samples/       # 3 个示例文件（合成）
-├─ tests/                # 146 个公开测试 + 7 个本地夹具（缺失时跳过）
+├─ tests/                # 165 个公开测试 + 7 个本地夹具（缺失时跳过）
 └─ docs/                 # 架构、模型、指标、数据格式、使用手册
 ```
 
