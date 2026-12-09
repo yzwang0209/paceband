@@ -2,76 +2,41 @@
 
 ## 1.2.4 — 2026-12-09
 
-### Fixed
-
-- **Load page estimated share**: the three-model table now includes `paceShare` in its gate. With more than 50% of load coming from pace estimation, it shows the ACWR as reference, marks every model “数据不足”, and never claims “结论一致” — matching Today.
-- **Duplicate detection**: `isDuplicate` now compares `startAt` when both records have one. Two same-day sessions with identical duration/distance no longer collapse into one; exports of the same activity still dedupe within 20 minutes.
-
-### Changed
-
-- **Mobile import**: the top-bar button keeps the visible label “导入” at ≤520px instead of becoming an icon-only button.
-- **Accessibility**: the compact table’s empty header now has screen-reader text instead of only `aria-label` (axe minor cleared).
-- **Formatting**: repository formatted with Prettier; `format:check` now runs in CI.
-- Added tests for About, RpePicker and SettingsDrawer; duplicate rules; Garmin-style GPX, TCX without `Lap@StartTime`, and invalid FIT input.
+- 负荷页与首页共用数据充分性口径：近 7 天无负荷、有记录天数不足 8 天、或配速估算占比超过 50% 时，ACWR 只作参考，三模型统一显示「数据不足」。
+- 判重加入 `startAt`：同日两次时长/距离相同的训练会保留两条；同一次活动被不同 App 导出仍在 20 分钟容差内合并。
+- 移动端导入按钮保留「导入」文字；导入确认表的空表头补充屏幕阅读器文本。
+- 仓库统一 Prettier 格式，CI 增加 `format:check`。
+- 补充 About、RpePicker、SettingsDrawer、判重规则与解析器边界测试。
 
 ## 1.2.3 — 2026-12-09
 
-### Fixed
-
-- **Unlock progress**: the first-run card counted calendar span as “已记录 N 天”. A single 85-day-old workout showed “已记录 85 天” with every milestone unlocked. Progress now uses observed training days, matching the baseline gate.
-- **Baseline progress copy**: Today now says “再记录 N 天（有训练）” instead of counting empty calendar days.
-
-### Changed
-
-- **Coverage scope**: `components` and `pages` are now measured, with layered thresholds (lib 88% lines, pages 65%, components 60%) instead of one global number that hid untested UI.
-- Added component/page tests for Today, Records, Load, Workout, ImportDialog, DecisionCard and SessionInsightCard; E2E also covers records pagination.
+- 首练卡解锁进度按「有记录的天数」计算，展示与 ACWR 门槛一致。
+- 覆盖率范围纳入 `components` 与 `pages`，按层设置门槛（逻辑 88%、页面 65%、组件 60%）。
+- 补充今日、记录、负荷、单次、导入弹窗、决策卡与首练卡测试；E2E 覆盖记录分页。
 
 ## 1.2.2 — 2026-12-09
 
-### Fixed
-
-- **Load page baseline**: the three-model table now shares the same sufficiency gate as Today. With no load in the last 7 days or fewer than 8 observed days, ACWR shows `—`, verdicts show “数据不足”, and the card no longer claims “结论一致”. Correlation with Banister is hidden in that state.
-- **Mobile import button**: the icon-only top-bar button now has an accessible name, so screen readers and axe no longer see an unnamed button.
-- **Conditional hook**: `Today` called `useUI` after an early return; moved it above the empty-state branch to keep hook order stable.
-
-### Changed
-
-- **Typography**: functional labels, chart ticks, badges and metadata now use at least 12px. Leaf text nodes below 12px on Today and Records dropped from 78/118 to 0 at both 1440px and 390px.
-- **Records list**: paginated at 20 items per page for both the table and mobile cards; source badge appears once per card; the footer keeps total count and pager.
-- **Privacy wording**: FIT/GPX/TCX sections now consistently say coordinates are only read for in-memory distance fallback, never stored or uploaded.
-- **Domain limits**: documents that Edwards uses Karvonen `%HRR` rather than the original `%HRmax` zones, and that ACWR thresholds plus the 8-day gate are heuristics without clinical review or user studies.
-
-### Engineering
-
-- Added ESLint and Prettier configuration plus `lint` / `format` scripts; CI runs `lint` and `typecheck`.
-- Added `@axe-core/playwright`; E2E now fails on critical/serious axe violations across Today, Records, Load and the import dialog at desktop and 390px.
-- Added `check:contrast` to the deploy workflow.
-- Parser boundary tests for GPX `totalDistance` / pauses / malformed XML and TCX 1970 placeholders / missing laps.
+- 负荷页复用首页的数据充分性门槛：无近期负荷或记录不足时显示「数据不足」，不再给模型判定。
+- 导入弹窗与设置抽屉完善焦点陷阱和焦点恢复；移动端导入按钮补充可访问名称。
+- 记录页每页 20 条；统一功能标签与图表刻度字号；调整 390px 下的标题换行、统计数字溢出与记录 meta。
+- 新增 ESLint / Prettier、axe 可访问性扫描，部署流程加入对比度检查。
+- 补充 GPX `totalDistance`、停顿、损坏 XML、TCX 1970 占位时间与缺少 Lap 的解析测试。
 
 ## 1.2.1 — 2026-12-08
 
-### Fixed
-
-- **Demo data lifecycle**: importing real workouts now removes demo records automatically; the banner action only removes demo records and never deletes real ones. Loading the demo is blocked when real records already exist.
-- **ACWR cold start**: chronic load is now divided by the actual observed window length (`days / 7`) before day 28; a 21-day constant load returns 1.00 instead of 1.33.
-- **Baseline checks**: calendar span alone no longer unlocks ACWR. At least 8 observed training days and non-zero load in the last 7 days are required; otherwise the app returns “本周无训练” or “记录天数不足”.
-- **Decoupling copy**: “long run” wording is only used when the decoupling actually comes from a long run; easy/tempo decoupling gets its own label and action.
-- **Decision consistency**: normal ACWR range with no quality session now returns “结构调整 / 总量不变” instead of “小幅加量 +5%”, matching the documented rule.
-- **Accessibility**: focus trap and focus restore for import dialog and settings drawer; background inert; zone strip no longer nests buttons inside `role="img"`; scrollable tables are keyboard-focusable; import button accessible name matches visible text; chip contrast raised; visible keyboard focus ring.
-- **Mobile layout**: section headings no longer break mid-word at 390px; prediction stat values do not overflow; record metadata keeps “km” with its value; small label size raised to 12px.
-
-### Engineering
-
-- Added Vitest coverage thresholds for pure logic and parsers.
-- Added Playwright E2E tests for demo/real isolation, import dialog focus trap, and 390px overflow.
-- Added CI for coverage and E2E, plus issue and pull-request templates.
+- 示例数据与真实记录分离：导入真实记录时移除示例；「仅清除示例」不影响真实记录。
+- ACWR 冷启动按实际观察窗口折算慢性负荷；仅有日历跨度或近 7 天无负荷时不推断加量。
+- 解耦文案区分长距离与非长距离；合理区间内缺质量课时改为结构调整。
+- 完善导入弹窗和设置抽屉的键盘焦点；强度条、滚动表格与图标按钮补充可访问性。
+- 移动端标题、统计数字与记录 meta 的换行和溢出调整；小标签字号提升到 12px。
+- 新增覆盖率门槛与 Playwright E2E，加入 CI、Issue 与 PR 模板。
 
 ## 1.2.0 — 2026-12-07
 
-- First-run session insight, one-tap RPE, baseline progress, estimated zone degradation.
-- TCX import, GPX `totalDistance` support, cross-format duplicate detection.
-- Manual fixture tests and data catalog.
+- 首次使用时的单次训练解读、一键 RPE、基线进度与估算区间降级。
+- 支持 TCX 导入、GPX `totalDistance`、跨格式判重。
+- 增加本地真机夹具测试与数据目录说明。
 
 ## 1.1.0
 
-- Initial public release: FIT/GPX/CSV import, three TRIMP models, ACWR, GAP, decoupling, records and settings.
+- 首个公开版本：FIT / GPX / CSV 导入，三种 TRIMP 模型，ACWR、GAP、解耦、记录与设置。

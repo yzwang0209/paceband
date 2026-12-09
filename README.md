@@ -209,6 +209,7 @@ paceband/
 
 - [使用手册](docs/使用手册.md)
 - [架构](docs/architecture.md)
+- [实现注意点](docs/实现注意点.md)
 - [三种负荷模型](docs/models.md)
 - [指标定义（ACWR / 单调性 / 解耦 / 极化指数）](docs/metrics.md)
 - [数据格式与字段校验](docs/data-format.md)
